@@ -1,0 +1,20 @@
+# Tissue Clearing Bench
+
+Tissue Clearing Bench is an interactive teaching simulator for tissue clearing and light-sheet imaging. Students pick a tissue, prepare solutions from individual chemicals, build a clearing protocol step by step and see how the tissue responds. When the protocol is evaluated, it is compared with published methods (iDISCO+, uDISCO, vDISCO, CUBIC, CLARITY/PACT, SHANEL and others), checked against lab safety rules, and a simulated light-sheet image is drawn.
+
+This program is for teaching. It uses a simplified physical and chemical model and cannot reproduce a real experiment one to one: transparency and signal values and the light-sheet image are model outputs, not predictions for real samples.
+
+## Use
+
+- Online: https://tissueclearingbench.com
+- Offline: download `index.html` and open it in a web browser. No installation is needed.
+
+## How to cite
+
+Atalar K. Tissue Clearing Bench (version 1.0). Zenodo. DOI to be added after the first release.
+
+## License
+
+Copyright (c) 2026 Kerem Atalar.
+
+Tissue Clearing Bench is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0). You may use, share and adapt it for non-commercial teaching and research if you give appropriate credit. Commercial use requires the author's written permission. See `LICENSE.md`.

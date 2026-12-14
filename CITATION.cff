@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Tissue Clearing Bench in teaching or research, please cite it as below."
+title: "Tissue Clearing Bench"
+type: software
+authors:
+  - family-names: "Atalar"
+    given-names: "Kerem"
+    affiliation: "Gazi University"
+version: "1.0"
+license: CC-BY-NC-4.0
+url: "https://tissueclearingbench.com"
+abstract: "An interactive teaching simulator for tissue clearing and light-sheet imaging. Users prepare solutions from individual chemicals, build clearing protocols step by step and compare them with published methods, lab safety rules and a simulated light-sheet image."
+keywords:
+  - tissue clearing
+  - light-sheet microscopy
+  - teaching simulator
+  - neuroanatomy
+  - laboratory education
