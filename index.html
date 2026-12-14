@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <script>(function () { try { var t = localStorage.getItem('tcb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
 <title>Tissue Clearing Bench</title>
-<!-- Tissue Clearing Bench. Copyright (c) 2026 Kerem Atalar. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Commercial use requires the author's written permission. -->
+<!-- Tissue Clearing Bench. Copyright (c) 2026 Kerem Atalar. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Cite as https://doi.org/10.5281/zenodo.25208475. Commercial use requires the author's written permission. -->
 <meta name="author" content="Kerem Atalar">
 <meta name="copyright" content="© 2026 Kerem Atalar. CC BY-NC 4.0">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -93,6 +93,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sim-note .tips { color: var(--faint); font-size: 13px; }
 .credit { max-width: 1480px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; line-height: 1.5; }
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.credit .cite { color: var(--muted); }
 .intro-side .legend-row { margin-top: 14px; }
 .intro h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 700; line-height: 1.08; max-width: 46ch; }
 .intro p { margin: 10px 0 0; color: var(--muted); max-width: 62ch; }
@@ -495,7 +496,7 @@ details.flowbox[open] { display: grid; gap: 10px; }
     </div>
   </section>
 </main>
-<footer class="credit" lang="en">© 2026 Kerem Atalar. Tissue Clearing Bench is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</footer>
+<footer class="credit" lang="en"><span class="cite">Cite as: Atalar K. (2026). Tissue Clearing Bench [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25208475" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208475</a></span><br>© 2026 Kerem Atalar. Tissue Clearing Bench is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</footer>
 
 <dialog id="dlg-setup"></dialog>
 <dialog id="dlg-step"></dialog>
