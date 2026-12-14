@@ -1,5 +1,5 @@
 Tissue Clearing Bench
-Copyright (c) 2026 Kerem Atalar
+Copyright (c) 2026 Atalar K.
 
 This work, including the program code, the method cards, the recipes and all texts, is licensed under the
 Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).

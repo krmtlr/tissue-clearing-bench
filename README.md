@@ -20,6 +20,6 @@ Atalar K. Tissue Clearing Bench. Zenodo. https://doi.org/10.5281/zenodo.25208475
 
 ## License
 
-Copyright (c) 2026 Kerem Atalar.
+Copyright (c) 2026 Atalar K.
 
 Tissue Clearing Bench is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0). You may use, share and adapt it for non-commercial teaching and research if you give appropriate credit. Commercial use requires the author's written permission. See `LICENSE.md`.
