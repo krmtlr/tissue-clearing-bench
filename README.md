@@ -11,7 +11,7 @@ This program is for teaching. It uses a simplified physical and chemical model a
 
 ## How to cite
 
-Atalar K. Tissue Clearing Bench (version 1.0). Zenodo. DOI to be added after the first release.
+Atalar K. Tissue Clearing Bench. Zenodo. https://doi.org/10.5281/zenodo.25208475 (all versions; version 1.0: https://doi.org/10.5281/zenodo.25208476)
 
 ## License
 
