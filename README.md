@@ -13,6 +13,11 @@ This program is for teaching. It uses a simplified physical and chemical model a
 
 Atalar K. Tissue Clearing Bench. Zenodo. https://doi.org/10.5281/zenodo.25208475 (all versions; version 1.0: https://doi.org/10.5281/zenodo.25208476)
 
+## Contact
+
+- E-mail: contact@tissueclearingbench.com
+- Bug reports and suggestions: https://github.com/krmtlr/tissue-clearing-bench/issues
+
 ## License
 
 Copyright (c) 2026 Kerem Atalar.
