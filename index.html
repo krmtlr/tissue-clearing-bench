@@ -272,9 +272,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
 dialog::backdrop { background: rgba(8,16,22,.45); }
 dialog.wide { width: min(1040px, calc(100vw - 24px)); }
-html.tcb-gate body > :not(#dlg-terms):not(script) { visibility: hidden; }
+body > .topbar, body > main, body > footer { transition: opacity .3s ease, filter .3s ease; }
+html.tcb-gate { overflow: hidden; }
+html.tcb-gate body > .topbar, html.tcb-gate body > main, html.tcb-gate body > footer { opacity: .38; filter: grayscale(.35); pointer-events: none; user-select: none; -webkit-user-select: none; }
 #dlg-terms { width: min(640px, calc(100vw - 24px)); }
-#dlg-terms::backdrop { background: rgba(8,16,22,.55); }
+#dlg-terms::backdrop { background: rgba(8,16,22,.12); }
+:root[data-theme="dark"] #dlg-terms::backdrop { background: rgba(0,0,0,.38); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #dlg-terms::backdrop { background: rgba(0,0,0,.38); } }
 #dlg-terms h2:focus { outline: none; }
 #dlg-terms .dlg-b { gap: 12px; }
 #dlg-terms .dlg-b p { margin: 0; overflow-wrap: anywhere; }
