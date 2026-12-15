@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('tcb-gate');</script>
 <script>(function () { try { var t = localStorage.getItem('tcb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
 <title>Tissue Clearing Bench</title>
 <!-- Tissue Clearing Bench. Copyright (c) 2026 Atalar K. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Cite as https://doi.org/10.5281/zenodo.25208475. Commercial use requires the author's written permission. -->
@@ -271,6 +272,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
 dialog::backdrop { background: rgba(8,16,22,.45); }
 dialog.wide { width: min(1040px, calc(100vw - 24px)); }
+html.tcb-gate body > :not(#dlg-terms):not(script) { visibility: hidden; }
+#dlg-terms { width: min(640px, calc(100vw - 24px)); }
+#dlg-terms::backdrop { background: rgba(8,16,22,.55); }
+#dlg-terms h2:focus { outline: none; }
+#dlg-terms .dlg-b { gap: 12px; }
+#dlg-terms .dlg-b p { margin: 0; overflow-wrap: anywhere; }
+#dlg-terms .dlg-b a { color: var(--accent); }
+#dlg-terms .terms-ask { padding-top: 10px; border-top: 1px solid var(--line); }
 .dlg-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
 .dlg-h h2 { font-size: 20px; font-weight: 600; }
 .dlg-b { padding: 16px 20px; display: grid; gap: 16px; overflow: auto; }
@@ -498,6 +507,22 @@ details.flowbox[open] { display: grid; gap: 10px; }
 </main>
 <footer class="credit" lang="en"><span class="cite">Cite as: Atalar K. Tissue Clearing Bench. Zenodo. <a href="https://doi.org/10.5281/zenodo.25208475" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208475</a> (all versions; version 1.0: <a href="https://doi.org/10.5281/zenodo.25208476" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208476</a>)</span><br><span class="cite">Contact: <a href="mailto:contact@tissueclearingbench.com">contact@tissueclearingbench.com</a> · <a href="https://github.com/krmtlr/tissue-clearing-bench/issues" target="_blank" rel="noopener">Report a problem or suggest a change</a></span><br>Tissue Clearing Bench © 2026 is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</footer>
 
+<dialog id="dlg-terms" aria-labelledby="terms-h">
+  <div class="dlg-h"><div><div class="eyebrow">Tissue Clearing Bench</div><h2 id="terms-h" tabindex="-1" autofocus>Terms of use</h2></div></div>
+  <div id="terms-main">
+    <div class="dlg-b">
+      <p>Cite as: Atalar K. Tissue Clearing Bench. Zenodo. <a href="https://doi.org/10.5281/zenodo.25208475" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208475</a> (all versions; version 1.0: <a href="https://doi.org/10.5281/zenodo.25208476" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208476</a>)</p>
+      <p>Contact: <a href="mailto:contact@tissueclearingbench.com">contact@tissueclearingbench.com</a> · <a href="https://github.com/krmtlr/tissue-clearing-bench/issues" target="_blank" rel="noopener">Report a problem or suggest a change</a></p>
+      <p>Tissue Clearing Bench © 2026 is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</p>
+      <p class="note terms-ask">Select Accept to agree to these terms and open the program.</p>
+    </div>
+    <div class="dlg-f"><button class="btn" type="button" id="terms-no">Decline</button><button class="btn primary" type="button" id="terms-yes">Accept</button></div>
+  </div>
+  <div id="terms-declined" hidden>
+    <div class="dlg-b"><p><strong>The program stays closed.</strong> Tissue Clearing Bench can be used only after the terms of use are accepted.</p></div>
+    <div class="dlg-f"><button class="btn primary" type="button" id="terms-back">Review the terms</button></div>
+  </div>
+</dialog>
 <dialog id="dlg-setup"></dialog>
 <dialog id="dlg-step"></dialog>
 <dialog id="dlg-lib" class="wide"></dialog>
@@ -936,7 +961,7 @@ reg({ id: 'tde', cat: 'rim', name: 'TDE', full: '2,2′-Thiodiethanol diluted in
   ri: c => lerp(1.335, 1.521, c), rho: c => lerp(1.005, 1.18, c), visc: c => 1 + 20 * c * c, fp: c => (c > 0.9 ? 0.02 : 0.0002), size: c => 1 - 0.1 * Math.min(1, c / 0.47), rim: c => c >= 0.45,
   desc: 'TDE clearing (Aoyagi et al., 2015; Costantini et al., 2015): a low-viscosity aqueous medium whose RI is set by dilution (47% n ≈ 1.42, 63% n ≈ 1.45, 97% n ≈ 1.52). Stepwise increases limit shrinkage (about 10% linear at 47%); 95–97% TDE quenches fluorescent proteins.' });
 reg({ id: 'focusclear', cat: 'rim', name: 'FocusClear', full: 'FocusClear (CelExplorer; proprietary aqueous medium, n ≈ 1.45)', phase: AQ, ri: 1.454, rho: 1.3, visc: 5, fp: 0.0004, size: 0.97, rim: true,
-  desc: 'Commercial RI medium first used for insect brains (Chiang et al., 2002), later the original CLARITY imaging medium. Small samples clear in minutes to hours; it removes no lipid, so thick lipid-rich tissue stays opaque. The composition is not disclosed and it is expensive; 63% TDE has the same RI.' });
+  desc: 'Commercial RI medium described for confocal imaging of thick whole-mount tissue (Liu & Chiang, 2003), later the original CLARITY imaging medium. Small samples clear in minutes to hours; it removes no lipid, so thick lipid-rich tissue stays opaque. The composition is not disclosed and it is expensive; 63% TDE has the same RI.' });
 reg({ id: 'iodix', cat: 'rim', name: 'Iodixanol (OptiPrep)', full: 'Iodixanol diluted from the 60% (w/v) OptiPrep stock (n 1.429) in buffer or medium: 10–60%', phase: AQ, concs: [10, 20, 30, 40, 60],
   ri: c => lerp(1.333, 1.429, Math.min(1, c / 0.6)), rho: c => lerp(1.0, 1.32, Math.min(1, c / 0.6)), visc: c => 1 + 10 * c, size: 1.0, rim: c => c >= 0.3,
   desc: 'RI tuning for live specimens (Boothe et al., 2017): non-toxic and iso-osmotic, it lowers the RI mismatch around cells, but at most n ≈ 1.43 it cannot match a fixed tissue in toto.' });
@@ -1094,8 +1119,6 @@ const TARGETS = [
   { grp: 'Proliferation and stem cells', id: 'sox2', name: 'Sox2', desc: 'Neural stem and progenitor cells; also astrocytes', where: [...NEURAL, 'organoid', 'embryo', 'eye'], pattern: 'sparse', patternBy: { organoid: 'nuclei', embryo: 'nuclei' }, abs: [{ h: 'Rabbit', v: 'Cell Signaling', dil: '1:5,000', src: 'wild26' }, { v: 'Cell Signaling', dil: '1:500 (adult brain); 1:1,000 (E12 embryos)', src: 'idisco' }] },
   { grp: 'Proliferation and stem cells', id: 'pax6', name: 'Pax6', desc: 'Neural progenitors; retina; cerebellar granule cells', where: [...NEURAL, 'organoid', 'embryo', 'eye'], pattern: 'sparse', patternBy: { organoid: 'nuclei', embryo: 'nuclei', cerebellum: 'dense' }, abs: [{ h: 'Rabbit', v: 'Eurogentec (as listed)', dil: '1:100', src: 'chuang', note: 'The same antibody is now sold by BioLegend; the dilution is from the antibody table of the paper.' }] },
   { grp: 'Proliferation and stem cells', id: 'nestin', name: 'Nestin', desc: 'Neural progenitors (radial glia fibers)', where: [...NEURAL, 'organoid', 'embryo'], pattern: 'sparse', patternBy: { organoid: 'fibers', embryo: 'fibers' }, abs: [{ h: 'Mouse', v: 'Santa Cruz', dil: '1:5,000', src: 'wild26' }] },
-  { grp: 'Inflammation', id: 'hmgb1', name: 'HMGB1', desc: 'Nucleus, inflammation', where: ALLTIS, pattern: 'nuclei', abs: [] },
-  { grp: 'Inflammation', id: 'nlrp3', name: 'NLRP3', desc: 'Inflammasome', where: ALLTIS, pattern: 'puncta', abs: [] },
   { grp: 'Fluorescent protein boost', id: 'agfp', name: 'anti-GFP', desc: 'Boosts endogenous GFP', where: [], fpBoost: 'gfp', pattern: 'neurons', abs: [{ h: 'Rabbit', v: 'Invitrogen', dil: '1:500', src: 'udisco', note: 'Alexa Fluor 647 conjugate.' }, { v: 'Aves', dil: '1:2,000 for sparse AAV-GFP (depends on expression)', src: 'idisco' }] },
   { grp: 'Fluorescent protein boost', id: 'arfp', name: 'anti-RFP', desc: 'Boosts endogenous tdTomato', where: [], fpBoost: 'tdt', pattern: 'neurons', abs: [{ v: 'Rockland', dil: '1:1,000 to 1:200 (depends on expression)', src: 'idisco', note: 'Detects tdTomato and mCherry.' }] },
 ];
@@ -1153,7 +1176,7 @@ const DYES = [
 const FPS = { gfp: { id: 'gfp', name: 'GFP (endogenous)', ch: '488', em: 509 }, tdt: { id: 'tdt', name: 'tdTomato (endogenous)', ch: '561', em: 581 } };
 const FLUOR = Object.fromEntries([...FLUORS, ...DYES, FPS.gfp, FPS.tdt, { id: 'atto647n', name: 'Atto 647N (nanobody)', ch: '640', em: 664 },
   { id: 'atto594', name: 'Atto 594 (nanobody)', ch: '594', em: 627 }, { id: 'atto488', name: 'Atto 488 (nanobody)', ch: '488', em: 523 }].map(f => [f.id, f]));
-// nanobody boosters tested with vDISCO (Nat Protoc 2023, Table 1): k = relative brightness, pen = relative core penetration
+// nanobody boosters tested with vDISCO (Cai et al., 2023, Nat Protoc 18:1197, Table 1): k = relative brightness, pen = relative core penetration
 const NANOBODIES = [
   { id: 'gba647n', fp: 'gfp', name: 'GFP-Booster Atto 647N (Chromotek)', fid: 'atto647n', k: 1, pen: 1, note: 'Very bright, good penetration; the standard vDISCO booster. Mouse brain 1:500–1:700 (1.1–1.8 µg/mL), whole mouse 1:7,000 (0.08–0.14 µg/mL).' },
   { id: 'gb2af647', fp: 'gfp', name: 'GFP-Booster Alexa Fluor 647 (Chromotek)', fid: 'af647', k: 1, pen: 1, note: 'Bright, good penetration in passive mild-vDISCO. Mouse brain 1:400–1:800 (0.6–2.5 µg/mL).' },
@@ -1662,7 +1685,7 @@ const PROTOCOLS = [
       st('dcm', 'DCM (not used for whole brains)', 0.25, 0.75, ['RT'], { crit: true, noScale: true, typ: 0.33, only: ALLTIS.filter(t => !['mouse_brain', 'rat_brain'].includes(t)), tt: { cerebellum: [0.5, 1, 0.75] } }),
       st('dbe', 'RI matching with DBE', 0.25, null, ['RT'], { crit: true, rim: true, noScale: true, typ: 1, tt: { mouse_brain: [3, null, 4], rat_brain: [3, null, 4], cerebellum: [0.5, null, 1] } })] },
 
-  { id: '3discoAbs', name: '3DISCO+Abs', family: 'hidrofobik', ref: 'Belle et al., 2014, Cell Rep 9:1191 (doi:10.1016/j.celrep.2014.10.037); step times: STAR Protoc 2:100669, 2021 (modified from Belle et al.; doi:10.1016/j.xpro.2021.100669)', rimName: 'DBE (n = 1.562)',
+  { id: '3discoAbs', name: '3DISCO+Abs', family: 'hidrofobik', ref: 'Belle et al., 2014, Cell Rep 9:1191 (doi:10.1016/j.celrep.2014.10.037); step times: Adolfs et al., 2021, STAR Protoc 2:100669 (modified from Belle et al.; doi:10.1016/j.xpro.2021.100669)', rimName: 'DBE (n = 1.562)',
     reagents: 'PBSGT (PBS + 0.2% gelatin + 0.5% Triton X-100 + 0.01% thimerosal or sodium azide), antibodies in PBSGT + 0.1% saponin, THF (50, 80, 100%), DCM, DBE', labelAlways: true,
     pros: 'Whole-mount immunolabeling followed by 3DISCO clearing and light-sheet imaging of axon tracts in embryos and postnatal brains. Samples kept in DBE at room temperature for months without a clear loss of staining (protocol authors).',
     cons: 'Long antibody steps (a week for E13–18 embryos, 10 days at P0). Shown on embryos and young brains up to P15. DBE samples must not go into the fridge (they turn opaque).',
@@ -1808,9 +1831,9 @@ const PROTOCOLS = [
       st('thf@100', 'Pure THF over 0.3 nm molecular sieve, at least 3 changes of 12 h to 1 day (4 °C)', 12, 24, ['4'], { crit: true, reps: 3, noScale: true, typ: 12 }),
       st('sdbe', 'RI matching: stabilized DBE, 3 changes until clear (Hahn et al. pass briefly through 50–96% DBE in THF first); 4 °C, shaking; store at 4 °C', 3, null, ['4', 'RT'], { crit: true, rim: true, reps: 3, noScale: true, typ: 4 })] },
 
-  { id: 'vdisco', name: 'vDISCO', family: 'hidrofobik', ref: 'Cai et al., 2019, Nat Neurosci 22:317 (doi:10.1038/s41593-018-0301-3); Nature Protocols 18:1197 (2023), Table 2 (passive vDISCO)', rimName: 'BABB (n = 1.559)', requiresFP: true,
+  { id: 'vdisco', name: 'vDISCO', family: 'hidrofobik', ref: 'Cai et al., 2019, Nat Neurosci 22:317 (doi:10.1038/s41593-018-0301-3); Cai et al., 2023, Nat Protoc 18:1197, Table 2 (passive vDISCO)', rimName: 'BABB (n = 1.559)', requiresFP: true,
     reagents: 'CUBIC-1 (25%), EDTA, MβCD/acetyl-hydroxyproline perm. solution, nanobooster, THF, DCM, BABB', pros: 'Nanobody boosting turns weak or quenched XFP into a stable far-red (Atto 647N) signal; works passively on organs and by perfusion on whole bodies.', cons: 'Perfusion labeling is not compatible with full-length immunoglobulins. Nanobooster batches differ in penetration and stability (validate on 400 µm slices first).',
-    timeNote: 'Nature Protocols 2023, Table 2 (passive vDISCO, 37 °C for permeabilization and staining, RT for clearing): whole brain perm. 1–2 days, nanobooster 13–15 days, washes 1–2 h each, THF 50/70/80% 2 h each, 100% 2 h + overnight, DCM 1–2 h, BABB at least 12 h; 1 mm slices perm. 4–5 h, staining 2–3 days, THF 45 min, 45 min + 3 h, DCM 15 min, BABB at least 2 h; spinal cord perm. 5–7 h, staining 4–5 days, DCM 30–45 min; heart + thymus decolorization 1 day if bloody, perm. 1 day, staining 8–9 days. Decolorization solution: CUBIC reagent-1 diluted 1:4 in PBS.',
+    timeNote: 'Cai et al., 2023, Nat Protoc, Table 2 (passive vDISCO, 37 °C for permeabilization and staining, RT for clearing): whole brain perm. 1–2 days, nanobooster 13–15 days, washes 1–2 h each, THF 50/70/80% 2 h each, 100% 2 h + overnight, DCM 1–2 h, BABB at least 12 h; 1 mm slices perm. 4–5 h, staining 2–3 days, THF 45 min, 45 min + 3 h, DCM 15 min, BABB at least 2 h; spinal cord perm. 5–7 h, staining 4–5 days, DCM 30–45 min; heart + thymus decolorization 1 day if bloody, perm. 1 day, staining 8–9 days. Decolorization solution: CUBIC reagent-1 diluted 1:4 in PBS.',
     fp: { gfp: ['ideal', 'Boosted with an anti-GFP nanobody (Atto 647N).'], tdt: ['ideal', 'Boosted with an anti-RFP nanobody.'] }, ab: ['uygunsuz', 'Perfusion labeling with full-length IgG is not compatible; nanobodies are used.'],
     suit: SUIT(NT, { whole_body: ['sinirli', 'Whole-body vDISCO pumps the decolorization, decalcification (10% EDTA) and nanobooster solutions through the heart for days; the stage times here are the organ times.'], mouse_brain: ['ideal', 'Whole brain: nanobooster 13–15 days.'], brain_slice: ['ideal', '1 mm slices: staining 2–3 days.'], spinal_cord: ['ideal', 'Spinal cord: staining 4–5 days.'], heart: ['ideal', 'Heart + thymus: staining 8–9 days, decolorization if bloody.'], femur: ['sinirli', 'Bones were decalcified with 10% EDTA by perfusion in whole-body vDISCO; a passive bone protocol is not in the table.'], eye: NO_MEL, human_block: ['uygunsuz', NO_HUMAN_FP] }),
     stages: [FIX(), st(['cubic1@25', 'cubic1', 'cubicQ@25'], 'Decolorization: CUBIC reagent-1 1:4 in PBS (if blood remains)', 24, 48, ['37', 'RT'], { opt: true, noScale: true, req: ['liver', 'heart', 'kidney', 'femur'] }),
@@ -1825,9 +1848,9 @@ const PROTOCOLS = [
       st('dcm', 'DCM', 1, 2, ['RT'], { crit: true, noScale: true, tt: { brain_slice: [0.25, 0.5, 0.25], spinal_cord: [0.5, 0.75, 0.6] } }),
       st('babb', 'RI matching with BABB', 12, null, ['RT'], { crit: true, rim: true, noScale: true, tt: { brain_slice: [2, null, 2], spinal_cord: [4, null, 4] } })] },
 
-  { id: 'wilddisco', name: 'wildDISCO', family: 'hidrofobik', ref: 'Mai et al., 2024, Nat Biotechnol (doi:10.1038/s41587-023-01846-0); Nature Protocols 21:4939 (2026), Table 4', rimName: 'BABB (n = 1.559)', labelAlways: true,
+  { id: 'wilddisco', name: 'wildDISCO', family: 'hidrofobik', ref: 'Mai et al., 2024, Nat Biotechnol 42:617 (doi:10.1038/s41587-023-01846-0); Mai et al., 2026, Nat Protoc 21:4939, Table 4', rimName: 'BABB (n = 1.559)', labelAlways: true,
     reagents: 'Methanol, DCM/methanol (2:1), 25% CUBIC (Quadrol + Triton), EDTA, blocking buffer, antibody buffer with CHAPS + CD5 (heptakis(2,6-di-O-methyl)-β-cyclodextrin), THF, DCM, BABB', pros: 'Standard IgG penetrates whole organs and whole bodies deeply and evenly without aggregating; for wild-type mice.', cons: 'DCM/methanol pretreatment removes lipids and can weaken membrane markers (MBP, CD series).',
-    timeNote: 'Nature Protocols 2026, Table 4 (whole mouse, skin removed): 70% methanol 8 h → DCM/methanol 2:1 overnight → 70% methanol 8 h (passive) → by perfusion: PBS 1 h, 25% CUBIC 2 days, 10% EDTA 2 days, blocking buffer 12 h, primary antibody 7 days, PBS 3 × 12 h, secondary antibody 7 days → THF 70, 90, 100, 100% 12 h each → DCM 2 h → BABB 24–48 h (passive). Times for single organs are not given; the simulator scales the whole-body times.',
+    timeNote: 'Mai et al., 2026, Nat Protoc, Table 4 (whole mouse, skin removed): 70% methanol 8 h → DCM/methanol 2:1 overnight → 70% methanol 8 h (passive) → by perfusion: PBS 1 h, 25% CUBIC 2 days, 10% EDTA 2 days, blocking buffer 12 h, primary antibody 7 days, PBS 3 × 12 h, secondary antibody 7 days → THF 70, 90, 100, 100% 12 h each → DCM 2 h → BABB 24–48 h (passive). Times for single organs are not given; the simulator scales the whole-body times.',
     fp: { gfp: ['sinirli', 'DISCO solvents weaken fluorescent proteins.'], tdt: ['sinirli', 'DISCO solvents weaken fluorescent proteins.'] }, ab: ['ideal', 'Whole-organ/whole-body labeling with standard IgG in wild-type mice.'],
     suit: SUIT(NT, { whole_body: ['sinirli', 'Whole mice are labeled by pumping the solutions through the heart (Table 4); in the simulator 2 days of EDTA leave part of the skeleton mineralized.'], eye: NO_MEL, human_block: ['sinirli', 'Developed for mice; perfusion is not possible in a human block.'] }),
     stages: [FIX(),
@@ -1971,7 +1994,7 @@ const PROTOCOLS = [
       ...series('etohTw', [30, 50, 70, 90], 'Ethanol + 2% Tween', 3, 16, ['30', 'RT']), st('etohTw@100', '100% ethanol + 2% Tween (2 changes)', 3, 16, ['30', 'RT'], { crit: true, reps: 2 }),
       st('macsClear', 'MACS clearing solution (6 h, RT)', 4, null, ['RT'], { crit: true, rim: true })] },
 
-  { id: 'macsdeep', name: 'MACS® Deep Clearing Kit', family: 'hidrofobik', ref: 'Miltenyi Biotec: MACS® Deep Clearing Kit data sheet (2024) and application protocol for mouse brain; Bigott et al., 2025, STAR Protoc 7:104296 (doi:10.1016/j.xpro.2025.104296)', rimName: 'Deep Clearing Solution (n 1.556–1.562)', kit: true,
+  { id: 'macsdeep', name: 'MACS® Deep Clearing Kit', family: 'hidrofobik', ref: 'Miltenyi Biotec: MACS® Deep Clearing Kit data sheet (2024) and application protocol for mouse brain; Bigott et al., 2026, STAR Protoc 7:104296 (doi:10.1016/j.xpro.2025.104296)', rimName: 'Deep Clearing Solution (n 1.556–1.562)', kit: true,
     reagents: 'Fresh 4% PFA (after PBS/EDTA and PFA perfusion), Deep Permeabilization Solution, Deep Antibody Staining Solution (8×, diluted 1:8 in PBS), ethanol series with 2% Tween-20, Deep Clearing Solution; MACS Imaging Solution for imaging',
     pros: 'For samples larger than 5 × 5 × 5 mm³, up to a whole adult mouse brain: up to 20 hemispheres or whole brains per kit, from mice of any age. The clearing solution is a non-toxic organic solvent, and cleared brains keep for several months at RT in the dark.',
     cons: 'Validated by the manufacturer on mouse brains only (whole brains and hemispheres). Do not extend the 2 h post-fixation (autofluorescence). Optimized for fluorochrome-conjugated antibodies; for indirect staining the protocol gives no secondary incubation time. Permeabilization and staining solutions contain 0.09% sodium azide. Deep Clearing Solution needs polypropylene tubes, may freeze at 2–8 °C, and cleared samples must not be stored cold.',
@@ -2104,7 +2127,7 @@ const PROTOCOLS = [
       st('pbs', 'PBS wash (remove CUBIC-1)', 6, 48, ['RT'], { soft: true }), ...LABEL(), ...DYE(),
       st('cubic2@50', '50% CUBIC-2', 6, 24, ['RT'], { soft: true }), st('cubic2@100', 'RI matching with CUBIC-2 (3–7 days for a whole brain)', 12, 168, ['RT', '37'], { crit: true, rim: true, typ: 72 })] },
 
-  { id: 'cubicLR', name: 'CUBIC-L / R+', family: 'hidrofilik', ref: 'Tainaka et al., 2018, Cell Rep 24:2196 (protocol I); Matsumoto et al., 2019, Nat Protoc 14:3506; Susaki et al., 2020, Nat Protoc',
+  { id: 'cubicLR', name: 'CUBIC-L / R+', family: 'hidrofilik', ref: 'Tainaka et al., 2018, Cell Rep 24:2196 (protocol I); Matsumoto et al., 2019, Nat Protoc 14:3506',
     timeNote: 'Matsumoto et al., 2019 (adult mouse brain): half-diluted CUBIC-L at 37 °C ≥ 6 h → CUBIC-L at 37 °C 2–5 days, refreshed every 2 days (> 5 days for old or long-fixed brains) → PBS ≥ 2 h, 3 times → optional nuclear stain in 1.5 M NaCl/PBS 3 days at 37 °C → half-diluted CUBIC-R+ ≥ 6 h at RT → CUBIC-R+ overnight, then fresh for 24 h. Tainaka et al., 2018 (protocol I): CUBIC-L 3–7 days, CUBIC-R 1 day 1:1 diluted, then 1–2 days.', rimName: 'CUBIC-R+ (n = 1.522); image with HIVAC-F4 : mineral oil ≈ 3:2 immersion oil (n 1.522)',
     reagents: 'CUBIC-L (N-butyldiethanolamine + Triton), CUBIC-R+ (antipyrine + nicotinamide)', pros: 'Strong delipidation and decolorization; FP is preserved.', cons: 'Choosing the right variant can be complex. Hard to use with a large-chamber ultramicroscope.',
     fp: { gfp: ['ideal', 'Mild aqueous conditions preserve FP fluorescence; use CUBIC-R+(M) for FP samples.'], tdt: ['ideal', 'Mild aqueous conditions preserve FP fluorescence; use CUBIC-R+(M) for FP samples.'] }, ab: ['uygun', '3D staining after delipidation.'],
@@ -2117,8 +2140,8 @@ const PROTOCOLS = [
   { id: 'mxdamacs', name: 'MACS (MXDA)', family: 'hidrofilik', ref: 'Zhu et al., 2020, Adv Sci 7:1903185', rimName: 'MACS-R2 (n 1.51); also the imaging and mounting medium',
     reagents: 'm-Xylylenediamine (MXDA) and D-sorbitol: MACS-R0 (20% MXDA, 15% sorbitol, water), MACS-R1 (40% MXDA, 30% sorbitol, PBS), MACS-R2 (40% MXDA, 50% sorbitol, water); 0.2 M EDTA for bone; 50% MXDA as pretreatment before immunostaining',
     pros: 'A whole adult mouse brain becomes highly transparent in 2.5 days by simple immersion at room temperature and ends close to its original size (linear 1.04 after a transient swelling). No detergent or solvent, so membranes stay intact: DiI and CM-DiI vessel labels, EGFP, EYFP, tdTomato, PI and Alexa dyes are kept, and MXDA decolorizes blood during clearing. Also clears other organs, decalcified bone, embryos, pups, adult rat organs and a whole adult mouse body.',
-    cons: 'MXDA is corrosive and a skin sensitizer: gloves and a ventilated place. Keep below 30 °C to protect fluorescent proteins (37 °C only for 1–3 h at the end of a step). Another group found the transparency moderate and the brain yellowish (Kim et al., 2022). Large samples for immunostaining (embryos) were labeled with the iDISCO protocol after MXDA pretreatment, which is not shown here.',
-    timeNote: 'Whole mouse brain: MACS-R0 1.5 d → MACS-R1 0.5 d → MACS-R2 0.5 d at room temperature with gentle shaking (2.5 d; step split as reproduced by Kim et al., 2022). 1 mm slices: R0 20 min, R1 10 min, R2 10 min. Organs in the paper: spleen 1 d, heart 2 d, lung 3 d, femur 2 d after EDTA, whole body 7 d. Per-tissue step times are in the paper\'s Supporting Information (Fig. S2).',
+    cons: 'MXDA is corrosive and a skin sensitizer: gloves and a ventilated place. Keep below 30 °C to protect fluorescent proteins (37 °C only for 1–3 h at the end of a step). Large samples for immunostaining (embryos) were labeled with the iDISCO protocol after MXDA pretreatment, which is not shown here.',
+    timeNote: 'Whole mouse brain: MACS-R0 1.5 d → MACS-R1 0.5 d → MACS-R2 0.5 d at room temperature with gentle shaking (2.5 d). 1 mm slices: R0 20 min, R1 10 min, R2 10 min. Organs in the paper: spleen 1 d, heart 2 d, lung 3 d, femur 2 d after EDTA, whole body 7 d. Per-tissue step times are in the paper\'s Supporting Information (Fig. S2).',
     fp: { gfp: ['ideal', 'EGFP and EYFP stay bright, also after a month in MACS-R2; keep the steps below 30 °C.'], tdt: ['ideal', 'tdTomato, DsRed and mCherry are kept.'] },
     ab: ['sinirli', 'Shown on brain slices: pretreat with 50% MXDA for 1–2 days and wash in PBS, so antibodies reach deeper, stain in 0.2% PBST with goat serum (2–3 d per antibody at room temperature), then run MACS; Alexa 594 and 633 survive. Whole embryos were stained with the iDISCO route after MXDA pretreatment; whole adult brains were not immunostained.'],
     nuc: ['uygun', 'PI, dextran and DiI or CM-DiI vessel painting are kept; MACS does not extract membranes.'],
@@ -3024,7 +3047,7 @@ const PROTOCOLS = [
       st('pbst', 'PBST wash', 6, 12, ['RT', '4'], { label: true, soft: true, noScale: true }), ...DYE(),
       st('cubicmount', 'Mounting solution (sucrose / urea / Quadrol)', 12, 48, ['RT'], { crit: true, rim: true })] },
 
-  { id: 'ufeci', name: 'Ultrafast organ immunolabeling (ECi/PEGM)', family: 'hidrofobik', ref: 'Ding, Liu, Chen and Kusumbe, 2026, STAR Protoc 7:104623 (doi:10.1016/j.xpro.2026.104623); method of Biswas et al.', rimName: '80% ECi + 20% PEGM; imaged in ECi',
+  { id: 'ufeci', name: 'Ultrafast organ immunolabeling (ECi/PEGM)', family: 'hidrofobik', ref: 'Ding, Liu, Chen and Kusumbe, 2026, STAR Protoc 7:104623 (doi:10.1016/j.xpro.2026.104623)', rimName: '80% ECi + 20% PEGM; imaged in ECi',
     reagents: 'Fixative (4% PFA + 0.05% glutaraldehyde), ethanol series, 1.5% H₂O₂ in ethanol, antigen-retrieval solution (25% urea, 15% glycerol, 7% Triton X-100), 0.2% collagenase A, 2% FBS in PBS, blocking buffer (10% donkey serum, 10% DMSO, 0.5% Triton X-100), antibody buffer (2% donkey serum, 10% DMSO, 0.5% Triton X-100), washing buffer (2% donkey serum, 0.5% Triton X-100), ECi, PEGM',
     pros: 'Whole soft organs stained and cleared in 2–2.5 days: ethanol/H₂O₂ bleaching, urea/glycerol antigen retrieval, a 30 min collagenase digestion, antibodies for 14–16 h (primary) and 6–8 h (secondary) at 37 °C, then ethanol and ECi/PEGM. Shown on mouse lung, testis, tongue, lacrimal and submandibular gland and kidney, and on a human buccal-mucosa carcinoma; staining stayed even through a 4.36 mm testis. No delipidation step.',
     cons: 'Soft organs only (the decalcification step of the bone version was removed). Organ-specific times are given for organs up to about 2 cm; larger samples need longer. Collagenase must not exceed 30 min. The listed amounts do not always give the stated concentrations: 25 g urea, 15 mL glycerol and 15 mL Triton X-100 in 70 mL water are not 25%, 15% and 7%, and 50 µL of the 25% glutaraldehyde stock per 100 mL gives 0.0125%, not 0.05%. Relies on light-sheet imaging.',
@@ -3506,7 +3529,7 @@ function referencePanel0(tid) {
   if (tid === 'eye') return [['brn3a', 'keci', 'af647'], ['cd31', 'sican', 'af555']];
   if (NEURAL.includes(tid) || tid === 'organoid') return [['neun', 'tavsan', 'af647'], ['gfap', 'tavuk', 'af555']];
   if (tid === 'embryo') return [['neun', 'tavsan', 'af647'], ['cd31', 'keci', 'af555']];
-  return [['cd31', 'keci', 'af647'], ['hmgb1', 'tavsan', 'af555']];
+  return [['cd31', 'keci', 'af647'], ['ki67', 'tavsan', 'af555']];
 }
 function referenceRna(tid) {
   if (BRAIN.includes(tid)) return [['slc17a7', 'B1', 'af647'], ['th', 'B2', 'af546']];
@@ -3733,7 +3756,7 @@ const CHEM = Object.fromEntries(CHEMS.map(c => [c.id, c]));
    eta: viscosity of the neat liquid (mPa·s, 20–25 °C); mp / bp: melting / boiling point (°C);
    psv: volume taken up in solution per gram of solid (mL/g); solMax: rough solubility limit in water (% w/v, room temperature).
    Sources: supplier data sheets (Sigma-Aldrich, TCI), CRC Handbook values; Nycodenz (iohexol) n = (C + 810.13) / 607.75
-   (Axis-Shield); urea n from Warren & Gordon; RIMS 1.463 and EZ View 1.518 (EZ Clear paper); sRIMS 1.43 (Yang et al., 2014);
+   (Nycodenz product information, Progen); urea n from Warren & Gordon; RIMS 1.463 and EZ View 1.518 (EZ Clear paper); sRIMS 1.43 (Yang et al., 2014);
    SeeDB2G (Omnipaque 350) 1.46 and SeeDB2S 1.52 (Ke et al., 2016); CUBIC-R+ 1.522 and CUBIC-2 1.48–1.49 (Susaki/Tainaka). */
 const PHYS = {
   dh2o: { eta: 1.0 }, pbs: { eta: 1.02 }, te: { eta: 1.0 }, pbs10: { eta: 1.1 }, pb: { eta: 1.0 }, hcl: { eta: 1.0 },
@@ -5835,7 +5858,28 @@ function bind() {
   });
 }
 
-renderPicker(); bind();
+/* ---------- terms of use ---------- */
+function termsGate() {
+  const d = $('#dlg-terms'); if (!d) return;
+  let accepted = false;
+  const others = [...document.body.children].filter(el => el !== d && el.tagName !== 'SCRIPT');
+  const lock = on => others.forEach(el => { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+  const view = declined => {
+    $('#terms-main').hidden = declined; $('#terms-declined').hidden = !declined;
+    $(declined ? '#terms-back' : '#terms-h').focus();
+  };
+  d.addEventListener('cancel', e => e.preventDefault());
+  d.addEventListener('close', () => { if (!accepted) setTimeout(() => { if (!d.open) d.showModal(); }, 0); });
+  $('#terms-yes').onclick = () => {
+    accepted = true; lock(false); document.documentElement.classList.remove('tcb-gate'); d.close();
+  };
+  $('#terms-no').onclick = () => view(true);
+  $('#terms-back').onclick = () => view(false);
+  lock(true); document.documentElement.classList.add('tcb-gate');
+  d.showModal(); view(false);
+}
+
+renderPicker(); bind(); termsGate();
 window.__app = app;
 })();
 
