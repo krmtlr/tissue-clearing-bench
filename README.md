@@ -8,6 +8,7 @@ This program is for teaching. It uses a simplified physical and chemical model a
 
 - Online: https://tissueclearingbench.com
 - Offline: download `index.html` and open it in a web browser. No installation is needed.
+- User manual: https://tissueclearingbench.com/manual.html (also `manual.html` in this repository, and the **Manual** button in the program's top bar)
 
 ## How to cite
 

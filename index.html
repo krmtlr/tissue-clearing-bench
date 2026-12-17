@@ -74,6 +74,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
 .btn.ghost { border-color: transparent; background: transparent; }
+a.btn { color: var(--ink); text-decoration: none; }
 .btn svg { width: 15px; height: 15px; flex: none; }
 .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 6px 8px; border-radius: var(--r-sm); cursor: pointer; user-select: none; }
 .switch input { appearance: none; width: 30px; height: 18px; border-radius: 99px; background: var(--line-2); position: relative; margin: 0; cursor: pointer; transition: background .15s; }
@@ -92,6 +93,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sim-note p:not(.eyebrow) { margin: 8px 0 0; max-width: none; font-size: 13.5px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .sim-note .key { margin-top: 0; color: var(--ink); }
 .sim-note .tips { color: var(--faint); font-size: 13px; }
+.sim-note .tips a { color: var(--accent); text-underline-offset: 2px; }
 .credit { max-width: 1480px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; line-height: 1.5; }
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .credit .cite { color: var(--muted); }
@@ -429,6 +431,7 @@ details.flowbox[open] { display: grid; gap: 10px; }
       <button class="btn" id="btn-lib">Protocol library</button>
       <button class="btn primary" id="btn-eval">Evaluate</button>
     </div>
+    <a class="btn manual-link" href="manual.html" target="_blank" rel="noopener" title="How to use the program (opens in a new tab)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6C6.6 2.6 4.6 2.3 2.5 2.6v9.8c2.1-.3 4.1 0 5.5 1M8 3.6c1.4-1 3.4-1.3 5.5-1v9.8c-2.1-.3-4.1 0-5.5 1M8 3.6v9.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Manual</a>
     <div class="seg theme" id="theme-seg" role="group" aria-label="Color theme"><button data-th="auto" title="Theme: follow the device setting" aria-label="Follow the device setting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button><button data-th="light" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><button data-th="dark" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
   </div>
 </header>
@@ -461,7 +464,7 @@ details.flowbox[open] { display: grid; gap: 10px; }
           <p class="eyebrow">Teaching simulation</p>
           <p class="key">This program is for teaching. It simulates tissue clearing with a simplified physical and chemical model and cannot reproduce a real experiment one to one: the transparency and signal values and the light-sheet image are model outputs, not predictions for your own samples.</p>
           <p>Recipes, order and times come from the original papers, their Nature Protocols and bench protocols, and the Miltenyi application protocols and data sheets.</p>
-          <p class="tips">Click a step to edit, move or remove it, or drag it to a new place. Exam mode hides the library, hints and recipe recognition and grades strictly.</p>
+          <p class="tips">Click a step to edit, move or remove it, or drag it to a new place. Exam mode hides the library, hints and recipe recognition and grades strictly. New here? Read the <a href="manual.html" target="_blank" rel="noopener">user manual</a>.</p>
         </aside>
   <div class="legend-row">
         <span><i style="display:inline-block;width:20px;height:5px;border-radius:3px;background:#d9cdb0"></i>Lipid load</span>
@@ -509,7 +512,7 @@ details.flowbox[open] { display: grid; gap: 10px; }
     </div>
   </section>
 </main>
-<footer class="credit" lang="en"><span class="cite">Cite as: Atalar K. Tissue Clearing Bench. Zenodo. <a href="https://doi.org/10.5281/zenodo.25208475" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208475</a> (all versions; version 1.0: <a href="https://doi.org/10.5281/zenodo.25208476" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208476</a>)</span><br><span class="cite">Contact: <a href="mailto:contact@tissueclearingbench.com">contact@tissueclearingbench.com</a> · <a href="https://github.com/krmtlr/tissue-clearing-bench/issues" target="_blank" rel="noopener">Report a problem or suggest a change</a></span><br>Tissue Clearing Bench © 2026 is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</footer>
+<footer class="credit" lang="en"><span class="cite">Cite as: Atalar K. Tissue Clearing Bench. Zenodo. <a href="https://doi.org/10.5281/zenodo.25208475" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208475</a> (all versions; version 1.0: <a href="https://doi.org/10.5281/zenodo.25208476" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208476</a>)</span><br><span class="cite">Contact: <a href="mailto:contact@tissueclearingbench.com">contact@tissueclearingbench.com</a> · <a href="https://github.com/krmtlr/tissue-clearing-bench/issues" target="_blank" rel="noopener">Report a problem or suggest a change</a> · <a href="manual.html" target="_blank" rel="noopener">User manual</a></span><br>Tissue Clearing Bench © 2026 is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</footer>
 
 <dialog id="dlg-terms" aria-labelledby="terms-h">
   <div class="dlg-h"><div><div class="eyebrow">Tissue Clearing Bench</div><h2 id="terms-h" tabindex="-1" autofocus>Terms of use</h2></div></div>
