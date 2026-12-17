@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User manual · Tissue Clearing Bench</title>
+<meta name="description" content="User manual for Tissue Clearing Bench, an interactive teaching simulator for tissue clearing and light-sheet imaging.">
+<!-- Tissue Clearing Bench. Copyright (c) 2026 Atalar K. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Cite as https://doi.org/10.5281/zenodo.25208475. -->
+<meta name="author" content="Atalar K.">
+<meta name="copyright" content="© 2026 Atalar K. CC BY-NC 4.0">
+<script>(function () { try { var t = localStorage.getItem('tcb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #e9eef1; --surface: #ffffff; --surface-2: #f3f6f8; --sunken: #e2e8ec;
+  --ink: #13202a; --muted: #586874; --faint: #8796a1; --line: #d3dbe1; --line-2: #c2ccd4;
+  --accent: #0b6f82; --accent-2: #0e8aa1; --accent-soft: #d7eef2; --accent-ink: #ffffff;
+  --good: #23784d; --good-soft: #dcf1e5; --warn: #a2620b; --warn-soft: #fbecd3; --bad: #b4321f; --bad-soft: #f8dfda;
+  --paper: #fbfbf7; --grid: #b3c0c9; --grid-strong: #7d8f9c; --glass: rgba(70,100,122,.92); --glass-in: rgba(70,100,122,.45); --glass-fill: rgba(190,214,228,.28); --glass-edge: rgba(80,115,140,.38); --glass-hi: rgba(255,255,255,.95);
+  --scope: #05080b;
+  --f-display: "Instrument Sans", "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 10px; --r-sm: 6px;
+  --shadow: 0 1px 2px rgba(16,32,44,.06), 0 6px 18px rgba(16,32,44,.07);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c1318; --surface: #131d24; --surface-2: #18252e; --sunken: #0f181e;
+  --ink: #e4ecf1; --muted: #9aabb7; --faint: #6f818d; --line: #26353f; --line-2: #33444f;
+  --accent: #3cb6cc; --accent-2: #5fcbe0; --accent-soft: #123843; --accent-ink: #04161b;
+  --good: #5cc98f; --good-soft: #153626; --warn: #e6a94a; --warn-soft: #3a2a10; --bad: #f07a66; --bad-soft: #3d1a14;
+  --paper: #d9dfe2; --grid: #98a7b1; --grid-strong: #6a7d8a; --glass: rgba(64,92,112,.9); --glass-in: rgba(64,92,112,.42); --glass-fill: rgba(176,202,218,.30); --glass-edge: rgba(72,105,128,.36); --glass-hi: rgba(255,255,255,.85);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.35); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0c1318; --surface: #131d24; --surface-2: #18252e; --sunken: #0f181e;
+  --ink: #e4ecf1; --muted: #9aabb7; --faint: #6f818d; --line: #26353f; --line-2: #33444f;
+  --accent: #3cb6cc; --accent-2: #5fcbe0; --accent-soft: #123843; --accent-ink: #04161b;
+  --good: #5cc98f; --good-soft: #153626; --warn: #e6a94a; --warn-soft: #3a2a10; --bad: #f07a66; --bad-soft: #3d1a14;
+  --paper: #d9dfe2; --grid: #98a7b1; --grid-strong: #6a7d8a; --glass: rgba(64,92,112,.9); --glass-in: rgba(64,92,112,.42); --glass-fill: rgba(176,202,218,.30); --glass-edge: rgba(72,105,128,.36); --glass-hi: rgba(255,255,255,.85);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.35); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--f-display); letter-spacing: -.01em; text-wrap: balance; margin: 0; }
+.eyebrow { font: 600 11px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.note { color: var(--muted); font-size: 13.5px; }
+code { font: 13px var(--f-mono); background: var(--sunken); padding: 1px 5px; border-radius: 4px; }
+
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+.topbar-in { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; max-width: 1180px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand h1 { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.brand small { display: block; font: 12px/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
+.spacer { flex: 1 1 auto; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: var(--r-sm); padding: 7px 12px; font-size: 13px; font-weight: 500; text-decoration: none; transition: background .15s, border-color .15s; }
+.btn:hover { background: var(--surface-2); border-color: var(--faint); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 6px 8px; display: inline-flex; align-items: center; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg svg { width: 15px; height: 15px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 48px; }
+.doc { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
+.toc { position: sticky; top: 76px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; max-height: calc(100vh - 96px); overflow: auto; }
+.toc ol { margin: 8px 0 12px; padding-left: 22px; font-size: 13.5px; }
+.toc li { margin: 3px 0; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover, .toc a.on { color: var(--accent); text-decoration: underline; }
+.toc-open { width: 100%; justify-content: center; }
+.content { min-width: 0; }
+.doc-head { margin-bottom: 20px; }
+.doc-head h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; line-height: 1.1; margin-top: 6px; }
+.lead { color: var(--muted); font-size: 16px; max-width: 68ch; margin: 10px 0 0; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; margin-bottom: 14px; }
+section h3 { font-size: 21px; font-weight: 600; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.sn { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 600 13px var(--f-mono); flex: none; }
+section p, section li, section dd { max-width: 76ch; }
+section ul, section ol { padding-left: 22px; }
+section li { margin: 4px 0; }
+.steps li::marker { color: var(--accent); font-weight: 600; }
+.ui { font-weight: 600; white-space: nowrap; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font-size: .93em; }
+kbd { font: 12px var(--f-mono); background: var(--surface-2); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; }
+.callout { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 10px 14px; margin: 12px 0; max-width: 76ch; }
+.defs { margin: 10px 0; }
+.defs dt { font-weight: 600; margin-top: 10px; }
+.defs dd { margin: 2px 0 0 0; color: var(--ink); }
+.faq dt { color: var(--accent); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 12px; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.tbl th { font: 600 11px/1.3 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+.tbl td:first-child { font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+.badge.ok { background: var(--good-soft); color: var(--good); }
+.badge.ok2 { background: var(--accent-soft); color: var(--accent); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.bad { background: var(--bad-soft); color: var(--bad); }
+.layout { display: grid; grid-template-columns: 1fr 1fr 0.9fr; grid-template-rows: auto 90px 70px; gap: 6px; margin: 10px 0 6px; max-width: 620px; font-size: 12.5px; }
+.lz { border: 1px dashed var(--line-2); border-radius: var(--r-sm); background: var(--surface-2); display: grid; place-items: center; text-align: center; padding: 6px; color: var(--muted); }
+.lz.top { grid-column: 1 / -1; }
+.lz.vial { grid-column: 1; grid-row: 2; }
+.lz.gauges { grid-column: 2; grid-row: 2; }
+.lz.shelfz { grid-column: 3; grid-row: 2 / 4; border-color: var(--accent); color: var(--accent); }
+.lz.obs { grid-column: 1; grid-row: 3; }
+.lz.proto { grid-column: 2; grid-row: 3; }
+.credit { max-width: 1180px; margin: 0 auto; padding: 14px 16px 24px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; line-height: 1.5; }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.credit .cite { color: var(--muted); }
+@media (max-width: 860px) {
+  .doc { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; max-height: none; }
+  .brand small { display: none; }
+  section { padding: 16px; }
+  .tbl td:first-child { white-space: normal; }
+}
+@media print {
+  .topbar, .toc { display: none; }
+  .doc { display: block; }
+  section { break-inside: avoid; border: 0; padding: 0 0 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" title="Open Tissue Clearing Bench">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 14h12v11a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="var(--accent)" opacity=".35"/><path d="M2 19 L30 15" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div><h1>Tissue Clearing Bench</h1><small>User manual</small></div></a>
+    <div class="spacer"></div>
+    <a class="btn primary" href="index.html">Open the bench</a>
+    <div class="seg theme" id="theme-seg" role="group" aria-label="Color theme"><button data-th="auto" title="Theme: follow the device setting" aria-label="Follow the device setting"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button><button data-th="light" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><button data-th="dark" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  </div>
+</header>
+<main class="wrap doc">
+  <nav class="toc" aria-label="Contents">
+    <p class="eyebrow">Contents</p>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#tissue">Choosing a tissue</a></li>
+      <li><a href="#bench">The bench at a glance</a></li>
+      <li><a href="#readout">Reading the gauges</a></li>
+      <li><a href="#shelf">The shelf</a></li>
+      <li><a href="#stocks">Preparing stock solutions</a></li>
+      <li><a href="#steps">Adding a step</a></li>
+      <li><a href="#labeling">Labeling steps</a></li>
+      <li><a href="#editing">Editing the protocol</a></li>
+      <li><a href="#help">Hints and the protocol library</a></li>
+      <li><a href="#exam">Exam mode</a></li>
+      <li><a href="#evaluate">Evaluation and the light-sheet image</a></li>
+      <li><a href="#safety">Lab safety rules</a></li>
+      <li><a href="#keys">Keyboard shortcuts</a></li>
+      <li><a href="#data">Saving, offline use and privacy</a></li>
+      <li><a href="#faq">Troubleshooting and FAQ</a></li>
+      <li><a href="#cite">Citing, contact and license</a></li>
+    </ol>
+    <a class="btn primary toc-open" href="index.html">Open the bench</a>
+  </nav>
+
+  <article class="content">
+    <header class="doc-head">
+      <p class="eyebrow">User manual · version 1.0</p>
+      <h2>How to use Tissue Clearing Bench</h2>
+      <p class="lead">This manual walks you through the program from choosing a tissue to reading the final light-sheet image. Read the quick start first if you want to begin right away, then come back to the other sections when you need them.</p>
+    </header>
+
+    <section id="overview">
+      <h3><span class="sn">1</span>Overview</h3>
+      <p>Tissue Clearing Bench is an interactive teaching simulator for tissue clearing and light-sheet imaging. You pick a tissue, prepare solutions from individual chemicals, build a clearing protocol one step at a time and watch how the tissue responds. When you evaluate the protocol, it is compared with published methods (iDISCO+, uDISCO, FDISCO, vDISCO, wildDISCO, 2ECi, PEGASOS, SHANEL, CUBIC, EZ Clear, SeeDB, CLARITY/PACT, SWITCH, the MACS kits and others), checked against the method selection flowchart and the lab safety rules, scored, and a simulated light-sheet image is drawn.</p>
+      <div class="callout key"><b>Teaching simulation.</b> The program uses a simplified physical and chemical model. It cannot reproduce a real experiment one to one: the transparency and signal values and the light-sheet image are model outputs, not predictions for your own samples. Always follow the original protocol and your institution's safety rules at the bench.</div>
+      <p>The program runs entirely in your web browser. Nothing needs to be installed, and it works on desktop computers, tablets and phones. A screen at least 1,000 pixels wide is easiest, because the bench and the shelf then sit side by side.</p>
+    </section>
+
+    <section id="quick-start">
+      <h3><span class="sn">2</span>Quick start</h3>
+      <ol class="steps">
+        <li><b>Accept the terms of use.</b> The first time the page opens, read the terms and select <span class="ui">Accept</span>.</li>
+        <li><b>Pick a tissue</b> from the grid, for example <span class="ui">Mouse brain</span>.</li>
+        <li><b>Set up the sample:</b> choose the animal (where offered), the preparation (perfused or not) and the imaging goal, then select <span class="ui">Go to the bench</span>.</li>
+        <li><b>Open the library</b> with <span class="ui">Protocol library</span> to see which methods suit this tissue, or press <span class="ui">Hint</span> for the suggested next step.</li>
+        <li><b>Prepare your solutions</b> with <span class="ui">+ Prepare</span> on the shelf, or pick a validated recipe from the <span class="ui">Recipe book</span>.</li>
+        <li><b>Add steps:</b> click a solution on the shelf (or drag it onto the vial), set concentration, time, temperature and safety options, then select <span class="ui">Add to vial and incubate</span>.</li>
+        <li><b>Watch the tissue respond</b> in the vial, the gauges and the <span class="ui">Observations</span> panel. Change, reorder or remove steps at any time.</li>
+        <li><b>Select <span class="ui">Evaluate</span></b> to get your score, the list of what went right and wrong, and the simulated light-sheet image.</li>
+      </ol>
+      <p class="note">Short on time? In the protocol library, pick a method and select <span class="ui">Apply as demo</span> to load its complete reference protocol, then evaluate it and study the result.</p>
+    </section>
+
+    <section id="tissue">
+      <h3><span class="sn">3</span>Choosing a tissue</h3>
+      <p>The start screen shows every tissue as a card. The small bars on each card show how much <b>lipid</b>, <b>heme / pigment</b> and <b>thickness</b> the sample has, and for bone, how much <b>mineral</b>. These are the main obstacles to clearing: lipids and heme scatter and absorb light, thick samples need longer diffusion times, and mineral needs decalcification.</p>
+      <p>The available samples are mouse brain, cerebellum, rat brain, a 1 mm brain slice, a 300 µm thin brain slice, spinal cord, brain organoid, E13.5 embryo, eye, kidney, liver, heart, femur, adipose tissue, a formalin-fixed human brain block and the whole mouse body.</p>
+      <p>Clicking a card opens the setup window:</p>
+      <dl class="defs">
+        <dt>Animal</dt><dd>Organ samples can come from a mouse (C57BL/6) or a rat (Wistar / Sprague-Dawley). A larger rat sample needs longer steps. An albino rat eye has no melanin.</dd>
+        <dt>Preparation</dt><dd><i>Transcardial perfusion (PBS → 4% PFA)</i> removes most of the blood and starts fixation from within; post-fixation is still needed. <i>Unperfused, fresh tissue</i> keeps its blood and you do all the fixation. Some samples (organoid, embryo, human block) cannot be perfused; the human block is already formalin-fixed.</dd>
+        <dt>Imaging goal</dt><dd><i>Antibody labeling</i> (primary + fluorophore-conjugated secondary), <i>Endogenous fluorescence (XFP)</i> in a transgenic animal, <i>RNA in situ (HCR)</i>, <i>Small dyes</i> (nuclear dyes, lectin, dextran) or <i>Clearing only</i>. The goal changes which methods are recommended and how the result is graded.</dd>
+        <dt>Fluorescent protein options</dt><dd>With the XFP goal, choose GFP or tdTomato, whether the signal can be boosted with a nanobody, and whether gene expression is high or low. These answers drive the selection flowchart (adapted from Molbay et al., 2021).</dd>
+      </dl>
+      <p>To start over with another sample later, click the tissue name in the top bar. If you already have steps, you will be asked to confirm, because the current protocol is cleared.</p>
+    </section>
+
+    <section id="bench">
+      <h3><span class="sn">4</span>The bench at a glance</h3>
+      <div class="layout" aria-hidden="true">
+        <div class="lz top">Top bar: tissue · goal · total time · Exam mode · Hint · Protocol library · Evaluate</div>
+        <div class="lz vial">Vial</div>
+        <div class="lz gauges">Gauges</div>
+        <div class="lz shelfz">Shelf</div>
+        <div class="lz obs">Observations</div>
+        <div class="lz proto">Protocol</div>
+      </div>
+      <dl class="defs">
+        <dt>Top bar</dt><dd>Shows the current tissue (click it to change tissue), the imaging goal and the total protocol time. On the right are <span class="ui">Exam mode</span>, <span class="ui">Hint</span>, <span class="ui">Protocol library</span> and <span class="ui">Evaluate</span>, and the color theme switch (device setting, light or dark).</dd>
+        <dt>Vial</dt><dd>The sample in its tube in front of a grid card. As the tissue clears, the grid behind it becomes visible. The label in the corner names the medium in the vial and its refractive index. You can drop reagents here.</dd>
+        <dt>Gauges</dt><dd>Live measurements of the tissue; see <a href="#readout">Reading the gauges</a>.</dd>
+        <dt>Observations</dt><dd>What happened during the selected step: swelling, shrinking, floating, color changes, mistakes and safety problems. Green, amber and red marks show good, warning and bad events. When a step is selected, the buttons <span class="ui">Edit</span>, <span class="ui">← Earlier</span>, <span class="ui">Later →</span> and <span class="ui">Remove</span> appear here.</dd>
+        <dt>Protocol</dt><dd>Your steps in order, each with its time and temperature. A red-flagged step had a serious problem. <span class="ui">Undo</span> and <span class="ui">Copy</span> sit at the top of this panel.</dd>
+        <dt>Shelf</dt><dd>Every chemical, stock solution, labeling reagent, kit and process you can use; see <a href="#shelf">The shelf</a>.</dd>
+      </dl>
+    </section>
+
+    <section id="readout">
+      <h3><span class="sn">5</span>Reading the gauges</h3>
+      <table class="tbl">
+        <thead><tr><th>Gauge</th><th>What it means</th><th>What you want</th></tr></thead>
+        <tbody>
+          <tr><td>Optical transparency</td><td>How much light passes through the tissue, with separate values for the <i>edge</i> and the <i>core</i>. A large gap means the solutions have not yet reached the center.</td><td>High, and core close to edge</td></tr>
+          <tr><td>Remaining lipid</td><td>Lipid left in the tissue. Lipids scatter light.</td><td>Low (delipidation)</td></tr>
+          <tr><td>Heme / pigment</td><td>Blood that remains in the tissue; shown when the sample has blood.</td><td>Low (perfusion, decolorization)</td></tr>
+          <tr><td>Mineral (Ca²⁺)</td><td>Calcium in bone; shown for bone-containing samples.</td><td>Low (decalcification)</td></tr>
+          <tr><td>Melanin</td><td>Pigment of the eye and skin; shown when present.</td><td>Low (melanin bleaching)</td></tr>
+          <tr><td>Fixation</td><td>How well proteins are cross-linked. Poor fixation lets the tissue fall apart in harsh solvents and detergents.</td><td>High before harsh steps</td></tr>
+          <tr><td>Integrity</td><td>Structural health of the tissue. Turns amber below 85% and red below 60%.</td><td>Green</td></tr>
+          <tr><td>Size</td><td>Swelling (+) or shrinking (−) compared with the start. Solvent methods shrink tissue; many aqueous methods expand it.</td><td>Within the method's typical range</td></tr>
+          <tr><td>GFP / tdTomato fluorescence</td><td>Remaining endogenous signal; shown only with the XFP goal.</td><td>High</td></tr>
+        </tbody>
+      </table>
+      <p><b>Fluid phase bar.</b> The three-colored bar shows what fills the tissue: water (blue), alcohol / ether (amber) and hydrophobic solvent (purple). A hydrophobic clearing medium needs the water to be fully replaced first.</p>
+      <p><b>Refractive index (n).</b> The scale from 1.33 to 1.58 shows the tissue fluid (●) and the medium in the vial (▼). The green band is the target range: for aqueous tissue about 1.45–1.53, and for dehydrated, delipidated tissue about 1.535–1.57. Transparency is highest when the tissue fluid sits in the band and matches the medium.</p>
+      <p><b>Medium in the vial.</b> Names the current solution, its temperature and whether the tissue is <i>floating</i> or <i>on the bottom</i>. A sample that floats in a dense medium has usually not finished exchanging its solvent.</p>
+    </section>
+
+    <section id="shelf">
+      <h3><span class="sn">6</span>The shelf</h3>
+      <p>Use the search box at the top of the shelf to find chemicals, stocks and kits by name. The shelf has five sections:</p>
+      <dl class="defs">
+        <dt>My stocks</dt><dd>The solutions you have prepared. Each card shows its composition and a badge: <span class="badge ok">= recipe name</span> when it matches a validated recipe, <span class="badge warn">custom</span> for any other mixture and <span class="badge bad">problem</span> when the mixture cannot work (for example, two liquids that do not mix). Use the pencil to edit and ✕ to delete a stock. <span class="ui">+ Prepare</span> and <span class="ui">Recipe book</span> open the preparation window.</dd>
+        <dt>Chemicals</dt><dd>Every chemical on its own, in groups: buffers and water; alcohols and organic solvents; RI-matching solvents and oils; detergents and permeabilizers; fixatives and hydrogel monomers; sera, blockers and additives; amino alcohols and bases; hydrophilic RI agents; bleach, acids and chelators; and kit concentrates. Click a <i>liquid</i> to use it neat, or press <b>+</b> to mix it into a new stock. Clicking a <i>solid</i> opens the preparation window, because a solid must be dissolved first.</dd>
+        <dt>Labeling</dt><dd>Primary antibody, secondary antibody, nanobody (VHH), HCR probes, HCR amplifier and small dye; see <a href="#labeling">Labeling steps</a>.</dd>
+        <dt>Ready-made solutions and kits</dt><dd>Commercial and published solutions such as the MACS clearing kits, SHIELD, SWITCH, EasyIndex, FocusClear, DEEP-Clear, RTF and others. The ⓘ button lists the contents and ratios. For a published formulation you can select <span class="ui">Prepare as a stock</span> to mix it from the shelf chemicals; for a commercial kit the manufacturer does not disclose the full composition, and the window shows what is known.</dd>
+        <dt>Processes</dt><dd>Steps that are not a solution: heat polymerization of a hydrogel, electrophoretic tissue clearing (ETC), hydrogel-free ETC and UV curing.</dd>
+      </dl>
+    </section>
+
+    <section id="stocks">
+      <h3><span class="sn">7</span>Preparing stock solutions</h3>
+      <p>Select <span class="ui">+ Prepare</span> (or + on a chemical card) to open the <b>Prepare a stock solution</b> window.</p>
+      <ol class="steps">
+        <li><b>Start from a validated recipe (optional).</b> Choose a recipe such as PTx.2, the iDISCO permeabilization solution, CUBIC-L, the wildDISCO antibody buffer, BABB or FOCMS to fill in all components at once. You can still change them.</li>
+        <li><b>Name</b> the stock and set the <b>volume to prepare</b> in mL.</li>
+        <li><b>Add components</b> from the list (any chemical, buffer or one of your stocks) or with the <span class="ui">Quick add</span> buttons (PBS 1×, 10× PBS, dH₂O, Triton X-100, Tween-20, DMSO, glycine, heparin, donkey serum, BSA, NaN₃, SDS). Enter each one at its <b>final concentration</b> and pick its unit.</li>
+        <li><b>Fill up to volume with</b> a solvent: PBS, water or another liquid fills the rest of the volume. CUBIC-type recipes are given in % (w/w); the window then switches to an amount in grams and lists the weight of every component.</li>
+        <li>Select <span class="ui">Save</span> to keep it in <i>My stocks</i>, or <span class="ui">Save and use</span> to go straight to the step window.</li>
+      </ol>
+      <p>While you type, the panel on the right updates:</p>
+      <ul>
+        <li><b>Recognition card.</b> <i>Recognized</i> means the mixture matches a validated recipe. <i>Custom mixture</i> means it does not; the card names the nearest recipe and what differs. Steps that call for a validated solution count a custom one as a deviation. <i>This mixture has a problem</i> lists why it cannot work.</li>
+        <li><b>Properties</b> worked out from the components: phase, refractive index, density, viscosity and, where relevant, freezing and boiling points.</li>
+        <li><b>Recipe.</b> How much of each component to measure for the volume you entered, followed by practical notes.</li>
+      </ul>
+      <p class="note">Tip: the protocol library can add all solutions of a method to <i>My stocks</i> at once with <span class="ui">Add its solutions to My stocks</span>.</p>
+    </section>
+
+    <section id="steps">
+      <h3><span class="sn">8</span>Adding a step</h3>
+      <p>Click any item on the shelf, or drag it onto the vial. The step window opens with these parts (only the parts that apply to the chosen reagent are shown):</p>
+      <dl class="defs">
+        <dt>Description</dt><dd>What the reagent does, its refractive index and its hazards. For a stock, a line shows whether it was recognized as a validated recipe.</dd>
+        <dt>Concentration</dt><dd>For graded series such as methanol, ethanol, THF or tBuOH, select several concentrations to add them as a series in one go, and choose <span class="ui">Ascending</span> or <span class="ui">Descending</span> order. The small numbers show the order. A stock that is weaker than the top of the series can only be used as prepared.</dd>
+        <dt>Handling and safety</dt><dd>Checkboxes you must tick when they apply, for example <i>Worked in a fume hood</i> for THF, DCM and DBE, or <i>Gas let out</i> for H₂O₂. Leaving them unticked counts as a safety violation.</dd>
+        <dt>Delivery and technique</dt><dd>Options such as delivery through the vasculature (whole-body methods), a vascular tracer injected before dissection, light-assisted melanin bleaching, low-intensity sonication (SoniC) or PRESTO centrifugation for antibodies.</dd>
+        <dt>Time and repeats</dt><dd>Enter the time in minutes, hours or days. <i>Repeats (fresh solution)</i> changes the solution 1–6 times; each change takes the full time. With a series, the time applies to each concentration.</dd>
+        <dt>Temperature</dt><dd>4 °C, RT, 28–30 °C, 37 °C, 50–55 °C or 60–80 °C. Warmer is faster for diffusion and delipidation, but heat damages antibodies and fluorescent proteins.</dd>
+        <dt>Agitation</dt><dd>Shaking speeds up exchange. It is on by default.</dd>
+      </dl>
+      <p>The summary line at the bottom shows the number of steps and the total time. Select <span class="ui">Add to vial and incubate</span>. The vial animates the incubation, the gauges update and the observations for the step appear. The program remembers the last settings for each reagent, so repeating a step is quick.</p>
+    </section>
+
+    <section id="labeling">
+      <h3><span class="sn">9</span>Labeling steps</h3>
+      <dl class="defs">
+        <dt>Primary antibody</dt><dd>Add up to four rows, each with a target antigen, the host species and the result of a <i>methanol test</i>. Below the rows, published antibodies used on cleared tissue are listed with supplier, clone, dilution and source. Methanol-based methods (iDISCO+) need an antibody that survives methanol.</dd>
+        <dt>Secondary antibody</dt><dd>For each row choose the species it binds (anti-…), the species it was raised in and the fluorophore. Match each secondary to the host of one primary, avoid raising a secondary in a species you also target, and give each target its own spectral channel. You can also tick <i>Passed through a 0.2 µm filter</i> and <i>Incubated in complete darkness</i>.</dd>
+        <dt>Nanobody</dt><dd>Dye-conjugated anti-GFP or anti-RFP nanobodies, used to boost endogenous fluorescence (vDISCO).</dd>
+        <dt>HCR probes and amplifier</dt><dd>For RNA in situ: each target RNA needs its own initiator (B1–B5), and the amplifier with the same initiator carries its fluorophore. Keep the sample dark from amplification on.</dd>
+        <dt>Small dye</dt><dd>Nuclear dyes (TO-PRO-3, PI, DAPI), lectin, dextran and other small labels.</dd>
+        <dt>Diluted in</dt><dd>Antibodies and probes are diluted in a buffer you choose from your aqueous stocks, for example PTwH + 5% DMSO + 3% serum for iDISCO+, or the TRISCO hybridization and amplification buffers. Prepare these buffers as stocks first.</dd>
+      </dl>
+    </section>
+
+    <section id="editing">
+      <h3><span class="sn">10</span>Editing the protocol</h3>
+      <ul>
+        <li><b>Select</b> a step by clicking its chip in the Protocol panel. Its observations are shown again.</li>
+        <li><b>Edit</b> with the <span class="ui">Edit</span> button, by double-clicking the chip or by pressing <kbd>E</kbd>. Select <span class="ui">Save changes</span>.</li>
+        <li><b>Move</b> a step with <span class="ui">← Earlier</span> / <span class="ui">Later →</span>, by dragging the chip, or with <kbd>Alt</kbd> + arrow keys.</li>
+        <li><b>Remove</b> a step with ✕ on the chip, the <span class="ui">Remove</span> button or <kbd>Delete</kbd>.</li>
+        <li><b>Undo</b> the last action (adding, editing, moving or removing) with <span class="ui">Undo</span> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd>.</li>
+        <li><b>Copy</b> puts the whole protocol on the clipboard as text, with each step's concentration, time, temperature, agitation and options, the stock recipes used and the total time. Paste it into your lab notebook or an assignment.</li>
+      </ul>
+      <p>After any change, the tissue is recalculated from the start, so every later step reflects the new history.</p>
+    </section>
+
+    <section id="help">
+      <h3><span class="sn">11</span>Hints and the protocol library</h3>
+      <p><b>Hint</b> opens a bar above the observations. Before the first step it shows the methods the selection flowchart recommends for your tissue and goal. Later it names the closest method to your steps and the next step it expects, with the reagent, minimum time, temperature and delivery. Press <span class="ui">Hint</span> again to hide it.</p>
+      <p><b>Protocol library</b> has two tabs:</p>
+      <dl class="defs">
+        <dt>Methods</dt><dd>All methods grouped as hydrophobic, hydrophilic and hydrogel-based techniques, with a search box. Each method shows its main reagents, advantages, limitations, timeline, source, the solutions to prepare, how suitable it is for your tissue (<span class="badge ok">Ideal</span> <span class="badge ok2">Suitable</span> <span class="badge warn">Limited</span> <span class="badge bad">Unsuitable</span>), its compatibility with GFP, tdTomato, antibodies and HCR, a step table with times scaled to your tissue, and its suitability for every tissue. Methods marked <i>Info card</i> are described but not simulated.</dd>
+        <dt>Selection flowchart</dt><dd>The questions and answers that lead to the recommended methods for your tissue and goal, adapted from the decision tree of Molbay et al. (2021).</dd>
+      </dl>
+      <p>At the bottom of a method, <span class="ui">Add its solutions to My stocks</span> saves its solutions, and <span class="ui">Apply as demo</span> clears your current steps and loads the full reference protocol for your tissue.</p>
+    </section>
+
+    <section id="exam">
+      <h3><span class="sn">12</span>Exam mode</h3>
+      <p>Turn on <span class="ui">Exam mode</span> in the top bar to test yourself. It hides the protocol library, the hints, the recipe book and recipe recognition, shows stocks by the names you gave them, and grades strictly. Compose every solution from memory. Turn it off at any time to get the help back.</p>
+      <p class="note">For teachers: give students a tissue and imaging goal, ask them to work in exam mode, and collect the text from <span class="ui">Copy protocol</span> together with their score.</p>
+    </section>
+
+    <section id="evaluate">
+      <h3><span class="sn">13</span>Evaluation and the light-sheet image</h3>
+      <p>Select <span class="ui">Evaluate</span> whenever you want feedback; you can evaluate as often as you like. The result window shows:</p>
+      <dl class="defs">
+        <dt>Verdict and score</dt><dd><i>Successful</i>, <i>Partial success</i> or <i>Failed</i>, with a score out of 100. The score weighs transparency (45%), signal (25%), integrity (15%) and how closely you followed the validated method (15%). Any reason for failure or safety violation makes the attempt fail and caps the score at 35.</dd>
+        <dt>Summary tiles</dt><dd>The identified method and its suitability for the tissue, transparency (edge and core), signal, integrity and size change, imaging depth (where signal stays above 20%) and total time.</dd>
+        <dt>Light-sheet image</dt><dd>A simulated image of the sample with one color per channel. When a rule was broken, the image is marked as invalid. A note below it says how to image in the final medium (for example a solvent-resistant chamber for DBE or BABB).</dd>
+        <dt>Lists</dt><dd><i>Laboratory safety violations</i>, <i>Reasons for failure</i>, <i>Warnings</i>, <i>Done correctly</i> and <i>Selection flowchart and notes</i>. Each item explains what happened; this is where most of the learning happens.</dd>
+        <dt>Channel table</dt><dd>For labeled samples: each target, its fluorophore and channel, penetration at the edge and the core, and its status (<i>Separable</i>, <i>Channel clash</i>, <i>Indistinguishable</i>, <i>Not in tissue</i> or <i>Quenched</i>).</dd>
+      </dl>
+      <p>From here you can <span class="ui">Copy protocol</span>, start a <span class="ui">New attempt (same tissue)</span> or go <span class="ui">Back to protocol</span> to fix the steps.</p>
+    </section>
+
+    <section id="safety">
+      <h3><span class="sn">14</span>Lab safety rules</h3>
+      <p>The program checks the same safety rules you follow at the bench. A safety violation fails the attempt even if the tissue is clear.</p>
+      <ul>
+        <li>THF, DCM and DBE must be used in a fume hood: tick <i>Worked in a fume hood</i>.</li>
+        <li>H₂O₂ builds pressure in a closed tube: tick <i>Gas let out</i> (open slowly or cut a small hole in the lid).</li>
+        <li>Never let sodium azide meet an acid: wash azide out of the tissue before an acid step, and never mix an azide buffer with acid. Toxic HN₃ gas is released.</li>
+      </ul>
+    </section>
+
+    <section id="keys">
+      <h3><span class="sn">15</span>Keyboard shortcuts</h3>
+      <table class="tbl">
+        <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></td><td>Undo the last action (when no window is open)</td></tr>
+          <tr><td><kbd>E</kbd></td><td>Edit the focused protocol step</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> (or <kbd>↑</kbd> / <kbd>↓</kbd>)</td><td>Move the focused step earlier or later</td></tr>
+          <tr><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>Remove the focused step</td></tr>
+          <tr><td><kbd>Enter</kbd> in the library search</td><td>Open the first matching method</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Clear the library search, or close a window</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="data">
+      <h3><span class="sn">16</span>Saving, offline use and privacy</h3>
+      <ul>
+        <li><b>Stock solutions</b> are saved in your browser's local storage and are still there the next time you open the program in the same browser.</li>
+        <li><b>The protocol itself is not saved.</b> Reloading the page, changing tissue or starting a new attempt clears it. Use <span class="ui">Copy</span> to keep a record.</li>
+        <li>Your theme choice is remembered in the same way.</li>
+        <li><b>Offline:</b> download <code>index.html</code> from the <a href="https://github.com/krmtlr/tissue-clearing-bench" target="_blank" rel="noopener">GitHub repository</a> and open it in a web browser. Without an internet connection the fonts fall back to your system fonts; everything else works.</li>
+        <li>The program sends no data anywhere: there are no accounts, and your protocols stay on your device.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h3><span class="sn">17</span>Troubleshooting and FAQ</h3>
+      <dl class="defs faq">
+        <dt>The core stays opaque although the edge is clear.</dt><dd>The solutions have not reached the center. Lengthen the steps, add repeats with fresh solution, use agitation or a warmer temperature where the method allows, or choose a method suited to thick samples.</dd>
+        <dt>The tissue floats.</dt><dd>The solvent inside has not yet exchanged with the denser medium. Give the step more time or another change.</dd>
+        <dt>Transparency is low after the clearing medium.</dt><dd>Check the refractive-index bar: for a hydrophobic medium the tissue must first be fully dehydrated (no blue in the fluid phase bar) and delipidated. For blood-rich tissue, add decolorization; for bone, decalcification.</dd>
+        <dt>The signal is gone.</dt><dd>Fluorescent proteins are damaged by heat, acid, peroxide and some solvents, and fluorophores bleach in the light. Check the method's GFP / tdTomato compatibility in the library, keep temperature and pH within the method, and incubate labels in the dark.</dd>
+        <dt>"The applied steps do not form a defined clearing protocol."</dt><dd>Your steps match fewer than half of the critical steps of the closest method. Open the library, compare your steps with the method's step table, or press <span class="ui">Hint</span>.</dd>
+        <dt>My stock is marked "custom".</dt><dd>It does not match a validated recipe. Open it with the pencil and compare it with the recipe in the recipe book; the recognition card tells you what differs.</dd>
+        <dt>A button is missing.</dt><dd><span class="ui">Hint</span>, <span class="ui">Protocol library</span> and <span class="ui">Recipe book</span> are hidden in exam mode.</dd>
+        <dt>The program does not open.</dt><dd>Accept the terms of use first. Use an up-to-date browser (Chrome, Edge, Firefox or Safari).</dd>
+      </dl>
+    </section>
+
+    <section id="cite">
+      <h3><span class="sn">18</span>Citing, contact and license</h3>
+      <p><b>Cite as:</b> Atalar K. Tissue Clearing Bench. Zenodo. <a href="https://doi.org/10.5281/zenodo.25208475" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208475</a> (all versions; version 1.0: <a href="https://doi.org/10.5281/zenodo.25208476" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208476</a>)</p>
+      <p><b>Contact:</b> <a href="mailto:contact@tissueclearingbench.com">contact@tissueclearingbench.com</a>. Report a bug or suggest a change on <a href="https://github.com/krmtlr/tissue-clearing-bench/issues" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p><b>License:</b> Tissue Clearing Bench © 2026 is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</p>
+    </section>
+  </article>
+</main>
+<footer class="credit" lang="en"><span class="cite">Cite as: Atalar K. Tissue Clearing Bench. Zenodo. <a href="https://doi.org/10.5281/zenodo.25208475" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25208475</a></span><br><span class="cite">Contact: <a href="mailto:contact@tissueclearingbench.com">contact@tissueclearingbench.com</a> · <a href="https://github.com/krmtlr/tissue-clearing-bench/issues" target="_blank" rel="noopener">Report a problem or suggest a change</a></span><br>Tissue Clearing Bench © 2026 is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: free to use and share for non-commercial teaching and research with attribution. Commercial use requires the author's written permission.</footer>
+
+<script>(function () {
+  var root = document.documentElement, seg = document.getElementById('theme-seg');
+  function sync() { var c = root.dataset.theme || 'auto'; seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.th === c)); }); }
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var t = b.dataset.th;
+    if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
+    try { if (t === 'auto') localStorage.removeItem('tcb-theme'); else localStorage.setItem('tcb-theme', t); } catch (err) {}
+    sync();
+  });
+  sync();
+  // highlight the section being read in the contents list
+  var links = {}; document.querySelectorAll('.toc a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); }); } }); }, { rootMargin: '-80px 0px -70% 0px' });
+    document.querySelectorAll('.content section[id]').forEach(function (s) { io.observe(s); });
+  }
+})();</script>
+</body>
+</html>
