@@ -10,6 +10,27 @@ This program is for teaching. It uses a simplified physical and chemical model a
 - Offline: download `index.html` and open it in a web browser. No installation is needed.
 - User manual: https://tissueclearingbench.com/manual.html (also `manual.html` in this repository, and the **Manual** button in the program's top bar)
 
+## Source code and tests
+
+`index.html` is built from the source modules in `src/`:
+
+- `page_en.html`: page layout, styles and dialogs
+- `engine_en.js`: simulation engine (samples, reagents, methods, antibody targets, evaluation)
+- `mix.js`: chemicals, stock solutions and recipe recognition
+- `ui_en.js`: user interface
+
+To rebuild `index.html`, run `sh src/build.sh`.
+
+The tests in `tests/` need Node.js and are run with `node tests/<file>.js`:
+
+- `reference_runs.js`: runs the reference protocol of every runnable method on every allowed sample and imaging goal
+- `alignment.js`: checks that every reference protocol is identified as its own method
+- `literature_benchmarks.js`: 30 checks against published values and physical data
+- `recipes.js`: checks that every recipe is recognized when made from its components
+- `species.js`: rat samples, albino eyes, scaling of step times and host-species errors
+
+`docs/Table_S1_methods.xlsx` lists the methods in the program with their sources.
+
 ## How to cite
 
 Atalar K. Tissue Clearing Bench. Zenodo. https://doi.org/10.5281/zenodo.25208475 (all versions; version 1.0: https://doi.org/10.5281/zenodo.25208476)
