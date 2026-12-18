@@ -667,13 +667,13 @@ reg({ id: 'dh2o', cat: 'fix', name: 'Distilled water', full: 'Distilled water (d
 reg({ id: 'pbsazide', cat: 'fix', name: 'PBS + NaN₃', full: 'PBS + 0.02% sodium azide (storage)', phase: AQ, ri: 1.335, rho: 1.005, wash: true, azide: true, haz: ['acutely toxic'],
   desc: 'Prevents microbial growth in long-term storage and antibody buffers. Releases toxic HN₃ gas on contact with acids.' });
 
-reg({ id: 'meoh', cat: 'dehyd', name: 'Methanol', full: 'Methanol (series diluted in PBS/water)', phase: 'alc', concs: [20, 25, 40, 50, 60, 75, 80, 100], meoh: true, bp: 64.7, bpMin: 0.7,
+reg({ id: 'meoh', cat: 'dehyd', name: 'Methanol', full: 'Methanol (series diluted in PBS/water)', phase: 'alc', concs: [20, 25, 40, 50, 60, 75, 80, 100], meoh: true, bp: 64.5, bpMin: 0.7,
   ri: c => lerp(1.333, 1.329, c), rho: c => lerp(1, 0.79, c), kL: c => 0.025 * c * c, cap: 0.4, fp: c => 0.08 * c, size: c => 1 - 0.07 * c, haz: ['toxic', 'flammable'],
   desc: 'Graded dehydration and rehydration. Partly dissolves lipids; denatures endogenous fluorescent proteins and damages some epitopes.' });
-reg({ id: 'etoh', cat: 'dehyd', name: 'Ethanol', full: 'Ethanol series', phase: 'alc', concs: [25, 30, 50, 70, 80, 90, 96, 100], bp: 78.4, bpMin: 0.7,
+reg({ id: 'etoh', cat: 'dehyd', name: 'Ethanol', full: 'Ethanol series', phase: 'alc', concs: [25, 30, 50, 70, 80, 90, 96, 100], bp: 78.2, bpMin: 0.7,
   ri: c => lerp(1.333, 1.361, c), rho: c => lerp(1, 0.79, c), kL: c => 0.05 * c * c, cap: 0.5, fp: c => 0.012 * c, size: c => 1 - 0.08 * c, haz: ['flammable'],
   desc: 'Ethanol dehydration (BABB, SHANEL, EBDE; with 2% Tween in the MACS Clearing Kit).' });
-reg({ id: 'propanol', cat: 'dehyd', name: '1-Propanol', full: '1-Propanol series (pH 9, triethylamine)', phase: 'alc', concs: [30, 50, 70, 100], bp: 97.2, bpMin: 0.7,
+reg({ id: 'propanol', cat: 'dehyd', name: '1-Propanol', full: '1-Propanol series (pH 9, triethylamine)', phase: 'alc', concs: [30, 50, 70, 100], bp: 97.0, bpMin: 0.7,
   ri: c => lerp(1.333, 1.385, c), rho: c => lerp(1, 0.80, c), kL: c => 0.06 * c * c, cap: 0.6, fp: c => 0.004 * c, size: c => 1 - 0.08 * c, haz: ['flammable'],
   desc: '2ECi dehydration; basic pH preserves fluorescent proteins better than ECi.' });
 reg({ id: 'thf', cat: 'dehyd', name: 'THF', full: 'Tetrahydrofuran (diluted in water)', phase: 'alc', concs: [30, 50, 70, 80, 90, 96, 100], hood: true, bp: 66, bpMin: 0.7,
@@ -682,15 +682,15 @@ reg({ id: 'thf', cat: 'dehyd', name: 'THF', full: 'Tetrahydrofuran (diluted in w
 reg({ id: 'thf9', cat: 'dehyd', name: 'THF (basic, 4 °C)', full: 'THF series at pH 9.0 with triethylamine (FDISCO; Fast 3D Clear also adds BHT)', phase: 'alc', concs: [50, 70, 80, 90, 100], hood: true, bp: 66, bpMin: 0.7,
   ri: c => lerp(1.333, 1.407, c), rho: c => lerp(1, 0.89, c), kL: c => 0.13 * Math.pow(c, 0.3), cap: 0.9, fp: c => 0.0008 * c, size: c => 1 - 0.12 * c,
   haz: ['toxic', 'flammable', 'peroxide former'], desc: 'FDISCO: pH 9.0 and 4 °C slow the quenching of fluorescent proteins (Qi et al., 2019).' });
-reg({ id: 'tb', cat: 'dehyd', name: 'tert-Butanol', full: 'tert-Butanol (tB) series', phase: 'alc', concs: [30, 50, 70, 80, 90, 96, 100], bp: 82.4, bpMin: 0.7,
+reg({ id: 'tb', cat: 'dehyd', name: 'tert-Butanol', full: 'tert-Butanol (tB) series', phase: 'alc', concs: [30, 50, 70, 80, 90, 96, 100], bp: 82.3, bpMin: 0.7,
   ri: c => lerp(1.333, 1.387, c), rho: c => lerp(1, 0.78, c), kL: c => 0.05 * c * c, cap: 0.8, fp: () => 0.0007, size: c => 1 - 0.2 * c, haz: ['flammable'],
-  desc: 'Melting point 25.5 °C; 100% tB solidifies at room temperature. Used in uDISCO, FluoClearBABB and PEGASOS.' });
+  desc: 'Melting point 25.8 °C; 100% tB solidifies at room temperature. Used in uDISCO, FluoClearBABB and PEGASOS.' });
 reg({ id: 'tbpeg', cat: 'dehyd', name: 'tB-PEG', full: '70% tB + 27% PEG-MMA 500 + 3% Quadrol', phase: 'alc', comp: { w: 0, a: 1, h: 0 },
-  ri: 1.41, rho: 0.87, visc: 2, kL: 0.06, cap: 0.8, fp: 0.001, size: 0.88, bp: 82.4, haz: ['flammable'], desc: 'PEGASOS dehydration solution.' });
+  ri: 1.41, rho: 0.87, visc: 2, kL: 0.06, cap: 0.8, fp: 0.001, size: 0.88, bp: 82.3, haz: ['flammable'], desc: 'PEGASOS dehydration solution.' });
 
 reg({ id: 'dcm_meoh', cat: 'delip', name: 'DCM / Methanol', full: '66% dichloromethane / 33% methanol', phase: 'hyd', comp: { w: 0, a: 0.33, h: 0.67 }, meoh: true, hood: true,
   ri: 1.392, rho: 1.15, kL: 0.12, cap: 1.0, fp: 0.03, size: 0.9, bp: 38, haz: ['toxic', 'volatile'], desc: 'Strong delipidation of methanol-dehydrated tissue.' });
-reg({ id: 'dcm', cat: 'delip', name: 'DCM', full: 'Dichloromethane (100%)', phase: 'hyd', ri: 1.424, rho: 1.33, bp: 39.6, kL: 0.5, cap: 1.2, fp: 0.02, size: 0.88, haz: ['toxic', 'volatile'], hood: true,
+reg({ id: 'dcm', cat: 'delip', name: 'DCM', full: 'Dichloromethane (100%)', phase: 'hyd', ri: 1.424, rho: 1.33, bp: 39.8, kL: 0.5, cap: 1.2, fp: 0.02, size: 0.88, haz: ['toxic', 'volatile'], hood: true,
   desc: 'Removes residual alcohol and lipids. Immiscible with water; exchange is complete when the tissue sinks.' });
 reg({ id: 'cubic1', basic: true, cat: 'delip', name: 'CUBIC-1', full: '25% urea + 25% Quadrol + 15% Triton X-100 (ScaleCUBIC-1)', phase: AQ, concs: [25, 50, 100],
   ri: c => lerp(1.333, 1.43, c), rho: c => lerp(1, 1.09, c), visc: c => 1 + c, kL: c => 0.007 * c, cap: 1, kH: c => 0.015 * c, fp: 0.0003, size: c => 1 + 0.25 * c, harsh: true,
@@ -707,10 +707,10 @@ reg({ id: 'aqperm', cat: 'delip', name: 'Aqueous permeabilization', full: 'PBS +
 reg({ id: 'multidet', cat: 'delip', name: 'Multi-detergent', full: 'PBS + Triton X-100 + Tween-20 + deoxycholate + NP-40 + DMSO', phase: AQ, ri: 1.364, rho: 1.02, kL: 0.006, cap: 1, perm: true,
   desc: 'Methanol-free iDISCO pretreatment: increases tissue permeability.' });
 
-reg({ id: 'h2o2_meoh', cat: 'bleach', name: 'H₂O₂ / Methanol', full: '5% H₂O₂ in methanol (iDISCO: + DMSO)', phase: 'alc', comp: { w: 0.05, a: 0.95, h: 0 }, meoh: true, h2o2: true, bp: 64.7,
+reg({ id: 'h2o2_meoh', cat: 'bleach', name: 'H₂O₂ / Methanol', full: '5% H₂O₂ in methanol (iDISCO: + DMSO)', phase: 'alc', comp: { w: 0.05, a: 0.95, h: 0 }, meoh: true, h2o2: true, bp: 64.5,
   ri: 1.335, rho: 0.82, kL: 0.025, cap: 0.4, kH: 0.5, kM: 0.0005, fp: 0.6, ag: 0.003, size: 0.93, haz: ['oxidizer', 'gas pressure'],
   desc: 'Bleaches heme pigment (iDISCO, iDISCO+): chilled, fresh 5% H₂O₂ in methanol, overnight at 4 °C (iDISCO+ bench protocol, Dec 2016). H₂O₂ decomposes into water and oxygen, so a closed tube builds pressure: open it slowly (safety data sheets for 30% H₂O₂ ask for containers that let internal pressure escape).' });
-reg({ id: 'h2o2_meoh11', cat: 'bleach', name: 'H₂O₂ 11% / Methanol', full: '11% H₂O₂ in methanol, under warm white LED light (EyeDISCO)', phase: 'alc', comp: { w: 0.11, a: 0.89, h: 0 }, meoh: true, h2o2: true, bp: 64.7, melBleach: true,
+reg({ id: 'h2o2_meoh11', cat: 'bleach', name: 'H₂O₂ 11% / Methanol', full: '11% H₂O₂ in methanol, under warm white LED light (EyeDISCO)', phase: 'alc', comp: { w: 0.11, a: 0.89, h: 0 }, meoh: true, h2o2: true, bp: 64.5, melBleach: true,
   ri: 1.335, rho: 0.84, kL: 0.025, cap: 0.4, kH: 0.5, kM: 0.0012, fp: 0.6, ag: 0.0006, size: 0.93, haz: ['oxidizer', 'gas pressure', 'flammable', 'toxic'],
   desc: 'EyeDISCO depigmentation (Vigouroux et al., 2020): dehydrated samples in methanol with 11% H₂O₂, at 70 rpm under an 11 W warm white LED (3000 K). E12–E16 embryos overnight; E16–P7 about 2 days and adult eyes about 5 days, refreshing the solution twice a day.' });
 reg({ id: 'h2o2aq', cat: 'bleach', name: 'H₂O₂ (aqueous)', full: '3–10% H₂O₂ in PBS', phase: AQ, ri: 1.335, rho: 1.01, kH: 0.1, kM: 0.006, fp: 0.5, ag: 0.004, h2o2: true, haz: ['oxidizer', 'gas pressure'],
@@ -775,7 +775,7 @@ reg({ id: 'babb95', cat: 'rim', name: 'BABB (pH 9.5)', full: 'BABB at pH 9.5 wit
   desc: 'Basic BABB preserves fluorescent proteins and dyes.' });
 reg({ id: 'babbd4', cat: 'rim', name: 'BABB-D4', full: 'BABB + diphenyl ether (4:1) + 0.4% vitamin E', phase: 'hyd', ri: 1.56, rho: 1.1, visc: 2, kL: 0.15, cap: 0.6, fp: 0.0008, size: 0.72, sizeNoTb: 0.93, rim: true, hood: true, haz: ['irritant'],
   desc: 'n ≈ 1.56. Final uDISCO medium; contains an antioxidant. After tert-butanol (uDISCO) brains shrink strongly; after methanol and DCM, fat pads lost about 20% of their volume, less than in DBE (37%) (Luong et al., 2021).' });
-reg({ id: 'eci', cat: 'rim', name: 'ECi', full: 'Ethyl cinnamate', phase: 'hyd', ri: 1.558, rho: 1.05, mp: 7, visc: 1.5, kL: 0.15, cap: 0.6, fp: 0.003, size: 0.88, rim: true,
+reg({ id: 'eci', cat: 'rim', name: 'ECi', full: 'Ethyl cinnamate', phase: 'hyd', ri: 1.558, rho: 1.05, mp: 6.5, visc: 1.5, kL: 0.15, cap: 0.6, fp: 0.003, size: 0.88, rim: true,
   desc: 'n = 1.558. Low-toxicity food additive.' });
 reg({ id: 'bbpeg', cat: 'rim', name: 'BB-PEG', full: '75% benzyl benzoate + 22% PEG-MMA + 3% Quadrol', phase: 'hyd', ri: 1.543, rho: 1.1, visc: 3, kL: 0.1, cap: 0.6, fp: 0.0008, size: 0.88, rim: true,
   desc: 'n = 1.543. Final PEGASOS medium.' });
@@ -832,7 +832,7 @@ reg({ id: 'focms', cat: 'rim', name: 'FOCMS', full: '30% (w/v) urea in DMSO', ph
   desc: 'Ultrafast clearing of 300 µm slices in 3–10 min (Xu et al., 2022). Slices shrink to about 64% of their area at 3 min and then recover to within 15%. GFP and immunofluorescence are kept.' });
 reg({ id: 'glycerol', cat: 'rim', name: '80% Glycerol', full: '80% glycerol (in PBS)', phase: AQ, ri: 1.446, rho: 1.21, visc: 5, size: 0.93, rim: true, desc: 'n ≈ 1.45. Simple, inexpensive RI medium.' });
 
-reg({ id: 'etohTw', cat: 'dehyd', name: 'Ethanol + 2% Tween-20', full: 'Ethanol series containing 2% Tween-20 (MACS Clearing Kit)', phase: 'alc', concs: [30, 50, 70, 90, 100], bp: 78.4, bpMin: 0.7,
+reg({ id: 'etohTw', cat: 'dehyd', name: 'Ethanol + 2% Tween-20', full: 'Ethanol series containing 2% Tween-20 (MACS Clearing Kit)', phase: 'alc', concs: [30, 50, 70, 90, 100], bp: 78.2, bpMin: 0.7,
   ri: c => lerp(1.333, 1.361, c), rho: c => lerp(1, 0.79, c), kL: c => 0.055 * c * c, cap: 0.55, fp: c => 0.012 * c, size: c => 1 - 0.08 * c, haz: ['flammable'],
   desc: 'MACS dehydration: 30%, 50% 4 h; 70% overnight; 90% 4 h; 100% 4 h + overnight. Adjust 30–90% to pH 9 for endogenous FP; dry 100% ethanol over 3 Å molecular sieves.' });
 reg({ id: 'hexane', cat: 'dehyd', name: 'Hexane', full: 'n-Hexane (100%)', phase: 'hyd', ri: 1.375, rho: 0.66, bp: 68.7, kL: 0.3, cap: 0.9, fp: 0.004, size: 0.88, hood: true, haz: ['flammable', 'toxic'],
@@ -867,10 +867,10 @@ reg({ id: 'ezview', cat: 'rim', name: 'EZ View', full: '80% (w/v) Nycodenz + 7 M
 reg({ id: 'babbd49', cat: 'rim', name: 'BABB-D4 (pH 9.5)', full: 'BABB-D4 (benzyl alcohol : benzyl benzoate : diphenyl ether 4:8:3) + 0.4% vitamin E, brought to pH 9–9.5 with triethylamine', phase: 'hyd', ri: 1.56, rho: 1.1, visc: 2, kL: 0.15, cap: 0.6, fp: 0.0002, size: 0.72, sizeNoTb: 0.93, rim: true, hood: true, haz: ['irritant'],
   desc: 'a-uDISCO final medium (Li et al., 2018): at pH 9–9.5 about 80% of the GFP signal is left after 3 days, against under 7% in neutral BABB-D4. More triethylamine (pH 10.5–11) lowers transparency.' });
 // TESOS / miniTESOS
-reg({ id: 'tbq', cat: 'dehyd', name: 'tB + 5% Quadrol', full: 'tert-Butanol series (30, 50, 70% v/v) with 5% (w/v) Quadrol, pH > 9.5', phase: 'alc', concs: [30, 50, 70], bp: 82.4, bpMin: 0.7,
+reg({ id: 'tbq', cat: 'dehyd', name: 'tB + 5% Quadrol', full: 'tert-Butanol series (30, 50, 70% v/v) with 5% (w/v) Quadrol, pH > 9.5', phase: 'alc', concs: [30, 50, 70], bp: 82.3, bpMin: 0.7,
   ri: c => lerp(1.342, 1.39, c), rho: c => lerp(1.01, 0.82, c), kL: c => 0.05 * c * c + 0.004, cap: 0.8, kH: 0.004, fp: () => 0.0005, size: c => 1 - 0.2 * c, haz: ['flammable'],
   desc: 'TESOS delipidation (Yi et al., 2024): the Quadrol keeps the pH above 9.5, which protects fluorescent proteins. 1–2 days at room temperature for organs.' });
-reg({ id: 'tbqd', cat: 'dehyd', name: 'tB-Q', full: '70% (v/v) tert-butanol + 30% (w/v) Quadrol', phase: 'alc', comp: { w: 0, a: 1, h: 0 }, ri: 1.42, rho: 0.9, visc: 4, kL: 0.06, cap: 0.8, fp: 0.0006, size: 0.88, bp: 82.4, haz: ['flammable'],
+reg({ id: 'tbqd', cat: 'dehyd', name: 'tB-Q', full: '70% (v/v) tert-butanol + 30% (w/v) Quadrol', phase: 'alc', comp: { w: 0, a: 1, h: 0 }, ri: 1.42, rho: 0.9, visc: 4, kL: 0.06, cap: 0.8, fp: 0.0006, size: 0.88, bp: 82.3, haz: ['flammable'],
   desc: 'TESOS dehydration before BB-BED (1–2 days for organs, 3 days by recirculation for a whole body).' });
 reg({ id: 'bbbed', cat: 'rim', name: 'BB-BED', full: '47% (v/v) benzyl benzoate + 48% (v/v) bisphenol-A ethoxylate diacrylate + 5% (w/v) Quadrol + 2% (w/v) Irgacure 2959 (n 1.552)', phase: 'hyd', ri: 1.552, rho: 1.12, visc: 8, kL: 0.1, cap: 0.6, fp: 0.0006, size: 0.88, rim: true, hood: true, haz: ['irritant', 'sensitizer'],
   desc: 'TESOS clearing medium (Yi et al., 2024; n 1.552). It carries a UV photoinitiator, so keep it dark until curing: brief UV light on ice then turns the cleared sample into a transparent solid block.' });
@@ -1066,7 +1066,7 @@ const sameIg = (a, b) => a === b || igFam(a) === igFam(b);
 const RAISED = { esek: 'Donkey', keci: 'Goat' };
 const notOrg = ALLTIS.filter(x => x !== 'organoid');
 // Examples come from: wildDISCO protocol (Nat Protoc 2026, Table 1); Mai et al., 2024 (Nat Biotechnol); uDISCO (Pan et al., 2016);
-// Kirst et al., 2020 (Cell); multiwell CUBIC (Nat Protoc 2024); Habart et al., 2023 (STAR Protoc, iDISCO+); Yun, 2021 (MPhil thesis, Seoul National University, CLARITY + DeepLabel).
+// Kirst et al., 2020 (Cell); multiwell CUBIC (Nat Protoc 2024); Habart et al., 2023 (STAR Protoc, iDISCO+).
 const HYPO = ['mouse_brain', 'rat_brain', 'brain_slice', 'thin_slice', 'human_block'];
 const LYMPH = ['kidney', 'liver', 'heart', 'adipose', 'embryo', 'whole_body'];
 const ORGANS = ['eye', 'kidney', 'liver', 'heart', 'femur', 'adipose', 'whole_body'];
@@ -1077,25 +1077,29 @@ const AB_SRC = {
   kirst: 'Kirst et al., 2020, Cell 180:780 (iDISCO+, whole mouse brain)',
   udisco: 'Pan et al., 2016, Nat Methods 13:859 (uDISCO)',
   akiyama: 'Akiyama et al., 2025, Nat Protoc 20:967 (CUBIC in multiwell plates; amounts per mouse brain in 500 µL)',
-  yun: 'Yun, 2021, MPhil thesis, Seoul National University (CLARITY with DeepLabel, whole mouse and human gut)',
   habart: 'Habart et al., 2023, STAR Protoc 4:101968 (iDISCO+, mouse brain)',
   ez: 'Hsu et al., 2022, eLife 11:e77419 (EZ Clear)',
   cai: 'Cai et al., 2019, Nat Neurosci 22:317 (vDISCO)',
   gurdita: 'Gurdita et al., 2021, iScience 24:102905 (InVision, intact mouse eye)',
   phillips: 'Phillips et al., 2016, Sci Rep 6:26013 (passive CLARITY, 250 µm mouse cerebellum slices)',
   chuang: 'Chuang et al., 2021, eNeuro 8:ENEURO.0342-20.2020 (CUBIC, E12.5–E14.5 mouse embryos)',
+  neckel: 'Neckel et al., 2016, Sci Rep 6:34331 (CLARITY/PACT, mouse intestine)',
+  fuller: 'Fuller-Jackson et al., 2021, eNeuro 8:ENEURO.0364-21.2021 (iDISCO, intact adult rat spinal cord)',
+  sowoidnich: 'Sowoidnich et al., 2026, Acta Neuropathol Commun 14:182 (RapiClear 1.49, whole P4 mouse spinal cord)',
+  caputi: 'Caputi et al., 2026, Poult Sci 105:107669 (Ce3D, full-thickness chicken intestine)',
+  bossolani: 'Bossolani et al., 2019, Neurogastroenterol Motil 31:e13560 (Ce3D, mouse ileum)',
   idisco: 'Renier lab, iDISCO validated-antibody list (idisco.info; methanol protocol)',
 };
 const TARGETS = [
   { grp: 'Neurons', id: 'neun', name: 'NeuN', desc: 'Neuronal nuclei', where: [...NEURAL, 'organoid', 'embryo'], pattern: 'nuclei', abs: [{ h: 'Mouse', v: 'Merck', clone: 'A60', dil: '7.5 µg per brain', src: 'akiyama', note: 'Pre-mixed with an Fcγ-specific Fab secondary (Jackson ImmunoResearch) at 2/3 of the primary amount; a mouse primary on mouse tissue needs this Fab approach.' }, { h: 'Mouse', v: 'Merck', clone: 'A60', dil: 'not given (antibody failed)', src: 'habart', note: 'No staining after the methanol pretreatment of iDISCO+.' }] },
-  { grp: 'Neurons', id: 'huc', name: 'HuC/D', desc: 'Pan-neuronal (cell bodies)', where: [...NEURAL, 'organoid', 'embryo', 'eye'], pattern: 'cells', abs: [{ h: 'Rabbit', v: 'Abcam', dil: '1:500', src: 'yun' }] },
-  { grp: 'Neurons', id: 'tubb3', name: 'βIII-tubulin (Tuj1)', desc: 'Neurons and their axons', where: ALLTIS, pattern: 'neurons', patternBy: asFibers, abs: [{ h: 'Chicken IgY', v: 'Neuromics', dil: '1:500', src: 'yun' }, { h: 'Chicken', v: 'Novus Biologicals', dil: '1:500', src: 'yun' }, { h: 'Mouse', v: 'BioLegend', dil: '1:5,000', src: 'wild26', note: 'Alexa Fluor 647 conjugate.' }, { h: 'Rabbit', v: 'Abcam', dil: '1:5,000', src: 'wild26', note: 'Alexa Fluor 647 conjugate.' }, { h: 'Rabbit', v: 'Abcam', dil: '1:200', src: 'ez' }] },
+  { grp: 'Neurons', id: 'tubb3', name: 'βIII-tubulin (Tuj1)', desc: 'Neurons and their axons', where: ALLTIS, pattern: 'neurons', patternBy: asFibers, abs: [{ h: 'Mouse', v: 'BioLegend', dil: '1:5,000', src: 'wild26', note: 'Alexa Fluor 647 conjugate.' }, { h: 'Rabbit', v: 'Abcam', dil: '1:5,000', src: 'wild26', note: 'Alexa Fluor 647 conjugate.' }, { h: 'Rabbit', v: 'Abcam', dil: '1:200', src: 'ez' }] },
+  { grp: 'Neurons', id: 'huc', name: 'HuC/D', desc: 'Pan-neuronal (cell bodies)', where: [...NEURAL, 'organoid', 'embryo', 'eye'], pattern: 'cells', abs: [{ h: 'Mouse', v: 'Molecular Probes', dil: '1:50', src: 'neckel', note: 'Enteric neurons in cleared mouse intestine: 37 °C for up to 1 week, fresh antibody added after 4 days.' }] },
   { grp: 'Neurons', id: 'pgp95', name: 'PGP9.5', desc: 'Pan-neuronal; nerve fibers in organs', where: ALLTIS, pattern: 'neurons', patternBy: asFibers, abs: [{ h: 'Rabbit', v: 'Abcam', dil: '1:10,000', src: 'wild26' }] },
   { grp: 'Neurons', id: 'calb', name: 'Calbindin', desc: 'Purkinje cells', where: [...NEURAL, 'embryo'], pattern: 'purkinje', abs: [{ h: 'Mouse IgG1', v: 'Swant', dil: '1:100', src: 'phillips' }] },
   { grp: 'Neurons', id: 'pv', name: 'Parvalbumin', desc: 'Interneurons, Purkinje cells', where: [...NEURAL], pattern: 'cells', abs: [{ h: 'Rabbit', v: 'Abcam', clone: 'EPR13091', dil: '1.0 µg per brain', src: 'akiyama', note: 'Pre-mixed with an Fc-specific anti-rabbit Fab secondary (Jackson ImmunoResearch) at 2/3 of the primary amount.' }, { h: 'Mouse IgG1', v: 'Swant', dil: '1:100', src: 'phillips' }, { v: 'Swant', dil: '1:100 (adult brain)', src: 'idisco' }] },
   { grp: 'Neurons', id: 'th', name: 'TH', desc: 'Tyrosine hydroxylase, catecholaminergic fibers', where: [...NEURAL, 'heart', 'kidney', 'embryo', 'adipose', 'eye', 'whole_body'], pattern: 'fibers', abs: [{ h: 'Rabbit', v: 'Millipore', dil: '1:10,000', src: 'wild26' }, { v: 'Millipore', dil: '1:1,000 to 1:100', src: 'idisco' }] },
-  { grp: 'Neurons', id: 'chat', name: 'ChAT', desc: 'Cholinergic neurons (motor neurons, basal forebrain)', where: ['mouse_brain', 'rat_brain', 'brain_slice', 'thin_slice', 'spinal_cord', 'human_block'], pattern: 'sparse', abs: [{ h: 'Sheep', v: 'Abcam', dil: '1:500', src: 'yun', note: 'Detect with an anti-sheep secondary; do not combine with a goat primary.' }] },
-  { grp: 'Neurons', id: 'nnos', name: 'nNOS', desc: 'Nitrergic neurons; cerebellar granule and basket cells', where: [...NEURAL], pattern: 'sparse', patternBy: { cerebellum: 'dense' }, abs: [{ h: 'Goat', v: 'Abcam', dil: '1:500', src: 'yun' }] },
+  { grp: 'Neurons', id: 'chat', name: 'ChAT', desc: 'Cholinergic neurons (motor neurons, basal forebrain)', where: ['mouse_brain', 'rat_brain', 'brain_slice', 'thin_slice', 'spinal_cord', 'human_block'], pattern: 'sparse', abs: [{ h: 'Goat', v: 'Millipore', dil: '1:500', src: 'fuller', note: '10 days at 37 °C with 0.1% saponin; cleared with DBE and imaged in ethyl cinnamate.' }, { h: 'Goat', v: 'Millipore', dil: '1:100', src: 'sowoidnich', note: '4 days at 4 °C. Host inferred from the anti-goat secondary.' }] },
+  { grp: 'Neurons', id: 'nnos', name: 'nNOS', desc: 'Nitrergic neurons; cerebellar granule and basket cells', where: [...NEURAL], pattern: 'sparse', patternBy: { cerebellum: 'dense' }, abs: [{ h: 'Rabbit', v: 'Invitrogen', dil: '1:100', src: 'caputi', note: 'Stained before Ce3D clearing. Host inferred from the anti-rabbit secondary.' }, { h: 'Goat', v: 'Abcam', dil: '1:1,000', src: 'bossolani', note: 'Reported as compatible with Ce3D; images not shown.' }] },
   { grp: 'Neurons', id: 'oxt', name: 'Oxytocin', desc: 'Magnocellular neurons of the PVN and SON', where: HYPO, pattern: 'sparse', abs: [{ h: 'Rabbit', v: 'Phoenix Pharmaceuticals', dil: '1:400', src: 'habart' }, { h: 'Mouse', v: 'Merck Millipore', clone: 'PS38', dil: '1:500', src: 'habart', note: 'Against oxytocin-neurophysin I.' }, { h: 'Rabbit', v: 'Immunostar', dil: 'not given in the paper', src: 'habart', note: 'Listed as validated for iDISCO+.' }, { h: 'Rabbit', v: 'Merck', dil: 'not given in the paper', src: 'habart', note: 'Low signal.' }] },
   { grp: 'Neurons', id: 'avp', name: 'Vasopressin', desc: 'Magnocellular neurons of the PVN, SON and SCN', where: HYPO, pattern: 'sparse', abs: [{ h: 'Rabbit', v: 'Phoenix Pharmaceuticals', dil: '1:400', src: 'habart' }, { h: 'Mouse', v: 'Merck Millipore', clone: 'PS41', dil: '1:500', src: 'habart', note: 'Against vasopressin-neurophysin II.' }, { h: 'Rabbit', v: 'Immunostar', dil: 'not given in the paper', src: 'habart', note: 'Listed as validated for iDISCO+.' }] },
   { grp: 'Neurons', id: 'cfos', name: 'c-Fos', desc: 'Activity-dependent nuclei', where: [...NEURAL, 'organoid'], pattern: 'sparse', abs: [{ h: 'Mouse', v: 'Abcam', clone: '2H2', dil: '1.0 µg per brain', src: 'akiyama', note: 'Pre-mixed with an Fcγ-specific Fab secondary (Jackson ImmunoResearch) at 2/3 of the primary amount; a mouse primary on mouse tissue needs this Fab approach.' }, { v: 'Santa Cruz', dil: '1:200', src: 'idisco' }] },
@@ -1438,7 +1442,7 @@ function applyStep(S, step) {
     let frozen = false;
     if (step.rid === 'tb' && (step.temp === '4' || (step.temp === 'RT' && c >= 0.96))) {
       frozen = true; S.integ -= 0.06 * tis.frag;
-      say('bad', `tert-Butanol solidified at ${TEMPS[step.temp].label} (m.p. 25.5 °C): no solvent exchange; crystals damaged the tissue.`);
+      say('bad', `tert-Butanol solidified at ${TEMPS[step.temp].label} (m.p. 25.8 °C): no solvent exchange; crystals damaged the tissue.`);
     } else if (r.mp != null && T.c < r.mp && (!r.mpMin || c >= r.mpMin)) {
       frozen = true; S.integ -= 0.06 * tis.frag;
       say('bad', r.mpNote ? `${r.mpNote} At ${T.label} there is no exchange, and crystals can damage the tissue.` : `${r.name} solidifies at ${T.label} (m.p. about ${r.mp} °C): no solvent exchange, and crystals can damage the tissue.`);
@@ -3628,7 +3632,7 @@ const C = [
   ['methanol', 'solv', 'Methanol', 'l', { cls: 'a', ri: 1.329, rho: 0.79, haz: ['toxic', 'flammable'], fx: { m: 'f', kLq: 0.025, fp: 0.08, size: -0.07 } }],
   ['ethanol', 'solv', 'Ethanol (absolute)', 'l', { cls: 'a', ri: 1.361, rho: 0.79, haz: ['flammable'], fx: { m: 'f', kLq: 0.05, fp: 0.012, size: -0.08 } }],
   ['propanol', 'solv', '1-Propanol', 'l', { cls: 'a', ri: 1.385, rho: 0.80, haz: ['flammable'], fx: { m: 'f', kLq: 0.06, fp: 0.004, size: -0.08 } }],
-  ['tbuoh', 'solv', 'tert-Butanol', 'l', { cls: 'a', ri: 1.387, rho: 0.78, haz: ['flammable'], note: 'Melts at 25.5 °C; keep warm (30–35 °C).', fx: { m: 'f', kLq: 0.05, fp: 0.0007, size: -0.2 } }],
+  ['tbuoh', 'solv', 'tert-Butanol', 'l', { cls: 'a', ri: 1.387, rho: 0.78, haz: ['flammable'], note: 'Melts at 25.8 °C; keep warm (30–35 °C).', fx: { m: 'f', kLq: 0.05, fp: 0.0007, size: -0.2 } }],
   ['tamyl', 'solv', 'tert-Amyl alcohol (2-methyl-2-butanol)', 'l', { cls: 'a', ri: 1.405, rho: 0.81, haz: ['flammable'], fx: { m: 'f', kLq: 0.05, fp: 0.002, size: -0.15 } }],
   ['thf', 'solv', 'Tetrahydrofuran (THF)', 'l', { cls: 'a', ri: 1.407, rho: 0.89, haz: ['toxic', 'flammable', 'peroxide former'], hood: true, note: 'Use fresh, BHT-stabilized THF; it forms peroxides.', fx: { m: 'f', kL: 0.15, fp: 0.012, size: -0.12, cap: 0.9 } }],
   ['acetone', 'solv', 'Acetone', 'l', { cls: 'a', ri: 1.359, rho: 0.79, haz: ['flammable'], fx: { m: 'f', kL: 0.12, fp: 0.02, size: -0.1 } }],
@@ -3640,7 +3644,7 @@ const C = [
   ['balc', 'rim', 'Benzyl alcohol', 'l', { cls: 'h', ri: 1.540, rho: 1.04, haz: ['harmful'], hood: true, fx: { m: 'f', kL: 0.15, fp: 0.01, size: -0.14 } }],
   ['bbenz', 'rim', 'Benzyl benzoate', 'l', { cls: 'h', ri: 1.568, rho: 1.12, haz: ['irritant'], hood: true, fx: { m: 'f', kL: 0.15, fp: 0.01, size: -0.14 } }],
   ['dpe', 'rim', 'Diphenyl ether (DPE)', 'l', { cls: 'h', ri: 1.579, rho: 1.07, haz: ['irritant'], hood: true, fx: { m: 'f', kL: 0.12, fp: 0.004, size: -0.2 } }],
-  ['msal', 'rim', 'Methyl salicylate', 'l', { cls: 'h', ri: 1.536, rho: 1.17, haz: ['harmful'], hood: true, fx: { m: 'f', kL: 0.12, fp: 0.2, size: -0.14 } }],
+  ['msal', 'rim', 'Methyl salicylate', 'l', { cls: 'h', ri: 1.536, rho: 1.18, haz: ['harmful'], hood: true, fx: { m: 'f', kL: 0.12, fp: 0.2, size: -0.14 } }],
   ['eci', 'rim', 'Ethyl cinnamate (ECi)', 'l', { cls: 'h', ri: 1.558, rho: 1.05, fx: { m: 'f', kL: 0.15, fp: 0.003, size: -0.12 } }],
   ['tde', 'rim', '2,2′-Thiodiethanol (TDE)', 'l', { cls: 'w', ri: 1.521, rho: 1.18, haz: ['irritant'], fx: { m: 'f', fp: 0.002 } }],
   ['siloil', 'rim', 'Silicone oil HIVAC-F4 (n 1.555)', 'l', { cls: 'h', ri: 1.555, rho: 1.07, note: 'Immersion oil; mixed ~3:2 with mineral oil gives n 1.522 for CUBIC-R+.' }],
@@ -3709,7 +3713,7 @@ const C = [
   ['omnipaque', 'hydro', 'Omnipaque 350 (iohexol)', 'l', { cls: 'w', ri: 1.515, rho: 1.4 }],
   ['diatrizoic', 'hydro', 'Diatrizoic acid', 's', { mw: 613.9, dn: 0.00166 }],
   ['nmdg', 'hydro', 'N-Methyl-D-glucamine (meglumine)', 's', { mw: 195.2, dn: 0.0015 }],
-  ['mxda', 'amino', 'm-Xylylenediamine (MXDA)', 'l', { cls: 'w', ri: 1.571, rho: 1.032, haz: ['corrosive', 'sensitizer'], hood: true,
+  ['mxda', 'amino', 'm-Xylylenediamine (MXDA)', 'l', { cls: 'w', ri: 1.571, rho: 1.052, haz: ['corrosive', 'sensitizer'], hood: true,
     note: 'Liquid diamine (n 1.571, m.p. 14 °C). Strong hyperhydrating agent of MACS; corrosive and a skin sensitizer: gloves and a ventilated place.', fx: { m: 'p', kH: 0.001, hyper: 0.025, fp: 0.000005 } }],
   ['megdiatr', 'hydro', 'Meglumine diatrizoate', 's', { mw: 809.13, dn: 0.0018, u: ['ww', 'w'], note: 'DEEP-Clear Solution-2: about 50% (w/w) in PBS (pH 9–9.3), adjusted to n 1.45.' }],
 
@@ -3724,16 +3728,16 @@ const C = [
   ['hepes', 'base', 'HEPES', 's', { mw: 238.3, u: ['mM', 'M', 'w'] }],
   ['hexanediol', 'solv', '1,2-Hexanediol', 'l', { cls: 'w', ri: 1.442, rho: 0.95, note: 'Amphiphilic diol; delipidating component of SynAtlas.', fx: { m: 'p', kLp: 0.0004 } }],
   ['dmi', 'solv', '1,3-Dimethyl-2-imidazolidinone (DMI)', 'l', { cls: 'w', ri: 1.472, rho: 1.056, haz: ['harmful', 'eye damage'] }],
-  ['nmacet', 'solv', 'N-Methylacetamide', 'l', { cls: 'w', ri: 1.433, rho: 0.94, haz: ['reproductive toxicant'], hood: true, note: 'Melts at about 28 °C: warm to liquefy. Presumed reproductive toxicant (Ce3D): fume hood, gloves.' }],
-  ['cinnam', 'rim', 'trans-Cinnamaldehyde', 'l', { cls: 'a', ri: 1.622, rho: 1.05, haz: ['irritant', 'sensitizer'], note: 'Essential-oil component with a very high RI; mixed with methyl salicylate or TDE to n 1.56 (MASH RIMS).' }],
+  ['nmacet', 'solv', 'N-Methylacetamide', 'l', { cls: 'w', ri: 1.430, rho: 0.94, haz: ['reproductive toxicant'], hood: true, note: 'Melts at about 31 °C: warm to liquefy. Presumed reproductive toxicant (Ce3D): fume hood, gloves.' }],
+  ['cinnam', 'rim', 'trans-Cinnamaldehyde', 'l', { cls: 'a', ri: 1.620, rho: 1.05, haz: ['irritant', 'sensitizer'], note: 'Essential-oil component with a very high RI; mixed with methyl salicylate or TDE to n 1.56 (MASH RIMS).' }],
   ['bed', 'rim', 'Bisphenol-A ethoxylate diacrylate (BED, Mn ≈ 512)', 'l', { cls: 'h', ri: 1.54, rho: 1.14, haz: ['irritant', 'sensitizer'], note: 'UV-curable monomer of TESOS BB-BED; keep it dark.' }],
-  ['dithiogly', 'rim', '2,3-Dimercapto-1-propanol (dithioglycerol)', 'l', { cls: 'h', ri: 1.573, rho: 1.239, haz: ['toxic'], hood: true, note: 'Strong thiol smell, toxic: fume hood. Brought to about pH 7 with tributylamine (PRIAMOS).' }],
+  ['dithiogly', 'rim', '2,3-Dimercapto-1-propanol (dithioglycerol)', 'l', { cls: 'h', ri: 1.575, rho: 1.246, haz: ['toxic'], hood: true, note: 'Strong thiol smell, toxic: fume hood. Brought to about pH 7 with tributylamine (PRIAMOS).' }],
   ['tributylamine', 'amino', 'Tributylamine', 'l', { cls: 'h', ri: 1.429, rho: 0.778, haz: ['toxic', 'corrosive'], hood: true }],
   ['eglycol', 'hydro', 'Ethylene glycol', 'l', { cls: 'w', ri: 1.431, rho: 1.11, haz: ['harmful'] }],
   ['zwitt', 'det', 'Zwittergent 3-10', 's', { mw: 307.5, fx: { m: 'p', kLs: [0.0015, 1], perm: 1 } }],
   ['nacholate', 'det', 'Sodium cholate', 's', { mw: 430.6, note: 'Mild, non-denaturing bile-salt detergent with small micelles (OptiMuS-prime).', fx: { m: 'p', kLs: [0.0015, 1], perm: 1 } }],
   ['irgacure', 'fixc', 'Irgacure 2959 (UV photoinitiator)', 's', { orgSol: true, note: 'Starts polymerization under UV light (about 365 nm): protect from light.' }],
-  ['hema', 'fixc', '2-Hydroxyethyl methacrylate (HEMA)', 'l', { cls: 'w', ri: 1.453, rho: 1.07, haz: ['irritant', 'sensitizer'] }],
+  ['hema', 'fixc', '2-Hydroxyethyl methacrylate (HEMA)', 'l', { cls: 'w', ri: 1.452, rho: 1.08, haz: ['irritant', 'sensitizer'] }],
   ['pegda', 'fixc', 'PEG diacrylate (Mn 700)', 'l', { cls: 'w', ri: 1.47, rho: 1.12, haz: ['irritant'] }],
   ['sss', 'fixc', 'Sodium 4-styrenesulfonate', 's', { mw: 206.2, u: ['M', 'mM', 'w'] }],
   ['dvbs', 'fixc', 'Divinylbenzenesulfonate (cross-linker)', 's', {}],
@@ -3762,24 +3766,24 @@ const CHEM = Object.fromEntries(CHEMS.map(c => [c.id, c]));
    ri: refractive index (n20/D) of the neat liquid; dn: rise in n per 1% (w/v) of a dissolved solid;
    eta: viscosity of the neat liquid (mPa·s, 20–25 °C); mp / bp: melting / boiling point (°C);
    psv: volume taken up in solution per gram of solid (mL/g); solMax: rough solubility limit in water (% w/v, room temperature).
-   Sources: supplier data sheets (Sigma-Aldrich, TCI), CRC Handbook values; Nycodenz (iohexol) n = (C + 810.13) / 607.75
+   Sources: CRC Handbook of Chemistry and Physics, 97th ed. (2016–2017) where it lists the chemical, otherwise supplier data sheets (Sigma-Aldrich, TCI); Nycodenz (iohexol) n = (C + 810.13) / 607.75
    (Nycodenz product information, Progen); urea n from Warren & Gordon; RIMS 1.463 and EZ View 1.518 (EZ Clear paper); sRIMS 1.43 (Yang et al., 2014);
    SeeDB2G (Omnipaque 350) 1.46 and SeeDB2S 1.52 (Ke et al., 2016); CUBIC-R+ 1.522 and CUBIC-2 1.48–1.49 (Susaki/Tainaka). */
 const PHYS = {
   dh2o: { eta: 1.0 }, pbs: { eta: 1.02 }, te: { eta: 1.0 }, pbs10: { eta: 1.1 }, pb: { eta: 1.0 }, hcl: { eta: 1.0 },
-  methanol: { eta: 0.59, bp: 64.7 }, ethanol: { eta: 1.2, bp: 78.4 }, propanol: { eta: 2.2, bp: 97.2 }, tbuoh: { eta: 4.4, mp: 25.5, bp: 82.4 },
-  tamyl: { eta: 4.4, bp: 102 }, thf: { eta: 0.48, bp: 66 }, acetone: { eta: 0.32, bp: 56 }, dmso: { eta: 2.0, mp: 18.5 }, dcm: { eta: 0.43, bp: 39.6 },
-  hexane: { eta: 0.31, bp: 68.7 }, dbe: { eta: 5, mp: 2.5 }, balc: { eta: 5.8 }, bbenz: { eta: 8.5, mp: 18 }, dpe: { eta: 3.9, mp: 26.5 },
-  msal: { eta: 2.7 }, eci: { eta: 5, mp: 7 }, tde: { eta: 65 }, siloil: { eta: 30 }, minoil: { eta: 30 },
+  methanol: { eta: 0.59, bp: 64.5 }, ethanol: { eta: 1.2, bp: 78.2 }, propanol: { eta: 2.2, bp: 97.0 }, tbuoh: { eta: 4.4, mp: 25.8, bp: 82.3 },
+  tamyl: { eta: 4.4, bp: 102 }, thf: { eta: 0.48, bp: 66 }, acetone: { eta: 0.32, bp: 56 }, dmso: { eta: 2.0, mp: 18.5 }, dcm: { eta: 0.43, bp: 39.8 },
+  hexane: { eta: 0.31, bp: 68.7 }, dbe: { eta: 5, mp: 1.8 }, balc: { eta: 5.8 }, bbenz: { eta: 8.5, mp: 19 }, dpe: { eta: 3.9, mp: 26.9 },
+  msal: { eta: 2.7 }, eci: { eta: 5, mp: 6.5 }, tde: { eta: 65 }, siloil: { eta: 30 }, minoil: { eta: 30 },
   triton: { eta: 240 }, tween: { eta: 400 }, np40: { eta: 300, haz: ['irritant'] }, pfa16: { eta: 1.1, ri: 1.355 }, ga: { eta: 1.5, ri: 1.36 },
   dserum: { eta: 1.6 }, gserum: { eta: 1.6 }, thioglycerol: { eta: 30 }, vite: { eta: 4000 }, tea: { eta: 0.36, bp: 89 }, pegmma: { eta: 40 },
-  quadrol: { eta: 5000, haz: ['irritant'] }, bdea: { eta: 40, rho: 0.986 }, nmdea: { eta: 100, haz: ['irritant'] }, teoa: { eta: 600, mp: 21 },
-  theed: { eta: 5000 }, mea: { eta: 19, mp: 10.3 }, methylimid: { eta: 2, haz: ['corrosive', 'toxic'] }, ammonia: { eta: 1.0, bp: 38 },
+  quadrol: { eta: 5000, haz: ['irritant'] }, bdea: { eta: 40, rho: 0.986 }, nmdea: { eta: 100, haz: ['irritant'] }, teoa: { eta: 600, mp: 21.5 },
+  theed: { eta: 5000 }, mea: { eta: 21, mp: 10.4 }, methylimid: { eta: 2, haz: ['corrosive', 'toxic'] }, ammonia: { eta: 1.0, bp: 38 },
   glycerol: { eta: 1000 }, formamide: { eta: 3.3, haz: ['reproductive toxicant'] }, omnipaque: { eta: 20, ri: 1.457, rho: 1.406 },
-  h2o2: { eta: 1.1, ri: 1.35 }, formic: { eta: 1.6, mp: 8.4, bp: 100.8 }, macsAb10: { eta: 1.2 },
+  h2o2: { eta: 1.1, ri: 1.35 }, formic: { eta: 1.6, mp: 8.3, bp: 101 }, macsAb10: { eta: 1.2 },
   // solids
   nacl: { psv: 0.3, solMax: 31 }, kcl: { psv: 0.37, solMax: 28 }, na2hpo4: { psv: 0.3, solMax: 7 }, kh2po4: { psv: 0.4, solMax: 20 },
-  na2co3: { psv: 0.3, solMax: 21, haz: ['irritant'] }, nahco3: { psv: 0.45, solMax: 9 }, lioh: { psv: 0.5, solMax: 20 },
+  na2co3: { psv: 0.3, solMax: 21, haz: ['irritant'] }, nahco3: { psv: 0.45, solMax: 9 }, lioh: { psv: 0.5, solMax: 11.5 },
   boric: { psv: 0.6, solMax: 4.7, haz: ['reproductive toxicant'] }, tris: { psv: 0.75, solMax: 50 }, glycine: { psv: 0.62, solMax: 22 },
   sds: { psv: 0.87, solMax: 25 }, urea: { psv: 0.75, solMax: 65, dn: 0.00135 }, sucrose: { psv: 0.63, solMax: 95, dn: 0.00142 },
   fructose: { psv: 0.61, solMax: 135, dn: 0.00137 }, sorbitol: { psv: 0.65, solMax: 110, dn: 0.0012 }, histodenz: { psv: 0.46, solMax: 130, dn: 0.001645 },
@@ -3792,8 +3796,8 @@ const PHYS = {
   // amine–water mixtures contract on mixing, so their RI rises faster than a volume-additive sum; riQ fits the
   // published MACS-R0/R1/R2 values (1.40, 1.48, 1.51; Zhu et al., 2020)
   mxda: { eta: 6.8, mp: 14, bp: 247, riQ: 0.1 },
-  hbss: { eta: 1.0 }, hepes: { psv: 0.7, solMax: 40 }, hexanediol: { eta: 45 }, dmi: { eta: 1.9, bp: 225 }, nmacet: { eta: 3.9, mp: 28, bp: 205 },
-  cinnam: { eta: 5, bp: 248 }, bed: { eta: 1100 }, dithiogly: { eta: 30 }, tributylamine: { eta: 1.35, bp: 216 }, eglycol: { eta: 16, mp: -13, bp: 197 },
+  hbss: { eta: 1.0 }, hepes: { psv: 0.7, solMax: 40 }, hexanediol: { eta: 45 }, dmi: { eta: 1.9, bp: 225 }, nmacet: { eta: 3.9, mp: 30.6, bp: 208 },
+  cinnam: { eta: 5, bp: 246 }, bed: { eta: 1100 }, dithiogly: { eta: 30 }, tributylamine: { eta: 1.35, bp: 207 }, eglycol: { eta: 16, mp: -13, bp: 197 },
   zwitt: { psv: 0.9, solMax: 30 }, nacholate: { psv: 0.75, solMax: 50 }, irgacure: { psv: 0.8, solMax: 1 }, hema: { eta: 6 }, pegda: { eta: 100 },
   sss: { psv: 0.55, solMax: 20 }, casein: { psv: 0.75 }, fbs: { eta: 1.6 }, mserum: { eta: 1.6 }, gcd: { psv: 0.6, solMax: 23 },
   pei: { psv: 0.95, solMax: 100 }, k2s2o5: { psv: 0.4, solMax: 50 }, iodixanol: { psv: 0.45, solMax: 100 }, optiprep: { eta: 11 },
