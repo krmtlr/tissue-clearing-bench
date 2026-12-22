@@ -1,7 +1,6 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('tcb-gate');</script>
 <script>(function () { try { var t = localStorage.getItem('tcb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
-<title>Tissue Clearing Bench</title>
 <!-- Tissue Clearing Bench. Copyright (c) 2026 Atalar K. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Cite as https://doi.org/10.5281/zenodo.25208475. Commercial use requires the author's written permission. -->
 <meta name="author" content="Atalar K.">
 <meta name="copyright" content="© 2026 Atalar K. CC BY-NC 4.0">
@@ -251,7 +250,7 @@ a.btn { color: var(--ink); text-decoration: none; }
 }
 .model-note { margin-top: 12px !important; font-size: 13px; color: var(--faint) !important; }
 
-/* ---- raf ---- */
+/* ---- shelf ---- */
 .shelf { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); max-height: calc(100vh - 92px); display: flex; flex-direction: column; overflow: hidden; }
 .shelf-h { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
 .search { width: 100%; padding: 7px 10px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--surface-2); }
@@ -269,7 +268,7 @@ a.btn { color: var(--ink); text-decoration: none; }
 .haz { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .haz span { font-size: 10.5px; padding: 1px 6px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); }
 
-/* ---- diyaloglar ---- */
+/* ---- dialogs ---- */
 dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
 dialog::backdrop { background: rgba(8,16,22,.45); }
 dialog.wide { width: min(1040px, calc(100vw - 24px)); }

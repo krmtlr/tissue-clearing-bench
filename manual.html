@@ -171,7 +171,7 @@ kbd { font: 12px var(--f-mono); background: var(--surface-2); border: 1px solid 
 
   <article class="content">
     <header class="doc-head">
-      <p class="eyebrow">User manual · version 1.0</p>
+      <p class="eyebrow">User manual · version 1.3</p>
       <h2>How to use Tissue Clearing Bench</h2>
       <p class="lead">This manual walks you through the program from choosing a tissue to reading the final light-sheet image. Read the quick start first if you want to begin right away, then come back to the other sections when you need them.</p>
     </header>
@@ -290,7 +290,7 @@ kbd { font: 12px var(--f-mono); background: var(--surface-2); border: 1px solid 
       <dl class="defs">
         <dt>Description</dt><dd>What the reagent does, its refractive index and its hazards. For a stock, a line shows whether it was recognized as a validated recipe.</dd>
         <dt>Concentration</dt><dd>For graded series such as methanol, ethanol, THF or tBuOH, select several concentrations to add them as a series in one go, and choose <span class="ui">Ascending</span> or <span class="ui">Descending</span> order. The small numbers show the order. A stock that is weaker than the top of the series can only be used as prepared.</dd>
-        <dt>Handling and safety</dt><dd>Checkboxes you must tick when they apply, for example <i>Worked in a fume hood</i> for THF, DCM and DBE, or <i>Gas let out</i> for H₂O₂. Leaving them unticked counts as a safety violation.</dd>
+        <dt>Handling and safety</dt><dd>Checkboxes you must tick when they apply, for example <i>Worked in a fume hood</i> for THF, DCM, DBE, formaldehyde (PFA) and formamide, or <i>Gas let out</i> for H₂O₂. Leaving them unticked counts as a safety violation.</dd>
         <dt>Delivery and technique</dt><dd>Options such as delivery through the vasculature (whole-body methods), a vascular tracer injected before dissection, light-assisted melanin bleaching, low-intensity sonication (SoniC) or PRESTO centrifugation for antibodies.</dd>
         <dt>Time and repeats</dt><dd>Enter the time in minutes, hours or days. <i>Repeats (fresh solution)</i> changes the solution 1–6 times; each change takes the full time. With a series, the time applies to each concentration.</dd>
         <dt>Temperature</dt><dd>4 °C, RT, 28–30 °C, 37 °C, 50–55 °C or 60–80 °C. Warmer is faster for diffusion and delipidation, but heat damages antibodies and fluorescent proteins.</dd>
@@ -330,7 +330,7 @@ kbd { font: 12px var(--f-mono); background: var(--surface-2); border: 1px solid 
       <p><b>Protocol library</b> has two tabs:</p>
       <dl class="defs">
         <dt>Methods</dt><dd>All methods grouped as hydrophobic, hydrophilic and hydrogel-based techniques, with a search box. Each method shows its main reagents, advantages, limitations, timeline, source, the solutions to prepare, how suitable it is for your tissue (<span class="badge ok">Ideal</span> <span class="badge ok2">Suitable</span> <span class="badge warn">Limited</span> <span class="badge bad">Unsuitable</span>), its compatibility with GFP, tdTomato, antibodies and HCR, a step table with times scaled to your tissue, and its suitability for every tissue. Methods marked <i>Info card</i> are described but not simulated.</dd>
-        <dt>Selection flowchart</dt><dd>The questions and answers that lead to the recommended methods for your tissue and goal, adapted from the decision tree of Molbay et al. (2021).</dd>
+        <dt>Selection flowchart</dt><dd>The questions and answers that lead to the recommended methods for your tissue and goal, adapted from the decision tree of Molbay et al. (2021). The best-rated methods for the tissue come first, and methods rated unsuitable for it are left out. If none of them is rated better than limited, the methods rated ideal or suitable in this program are listed too.</dd>
       </dl>
       <p>At the bottom of a method, <span class="ui">Add its solutions to My stocks</span> saves its solutions, and <span class="ui">Apply as demo</span> clears your current steps and loads the full reference protocol for your tissue.</p>
     </section>
@@ -358,7 +358,8 @@ kbd { font: 12px var(--f-mono); background: var(--surface-2); border: 1px solid 
       <h3><span class="sn">14</span>Lab safety rules</h3>
       <p>The program checks the same safety rules you follow at the bench. A safety violation fails the attempt even if the tissue is clear.</p>
       <ul>
-        <li>THF, DCM and DBE must be used in a fume hood: tick <i>Worked in a fume hood</i>.</li>
+        <li>THF, DCM, DBE, formaldehyde (PFA), glutaraldehyde, formamide and other reagents with harmful vapors must be used in a fume hood: tick <i>Worked in a fume hood</i>.</li>
+        <li>Do not heat a solvent close to its boiling point (for example THF, 66 °C, also when diluted with water): vapor and pressure build up in the closed tube.</li>
         <li>H₂O₂ builds pressure in a closed tube: tick <i>Gas let out</i> (open slowly or cut a small hole in the lid).</li>
         <li>Never let sodium azide meet an acid: wash azide out of the tissue before an acid step, and never mix an azide buffer with acid. Toxic HN₃ gas is released.</li>
       </ul>
@@ -386,7 +387,7 @@ kbd { font: 12px var(--f-mono); background: var(--surface-2); border: 1px solid 
         <li><b>The protocol itself is not saved.</b> Reloading the page, changing tissue or starting a new attempt clears it. Use <span class="ui">Copy</span> to keep a record.</li>
         <li>Your theme choice is remembered in the same way.</li>
         <li><b>Offline:</b> download <code>index.html</code> from the <a href="https://github.com/krmtlr/tissue-clearing-bench" target="_blank" rel="noopener">GitHub repository</a> and open it in a web browser. Without an internet connection the fonts fall back to your system fonts; everything else works.</li>
-        <li>The program sends no data anywhere: there are no accounts, and your protocols stay on your device.</li>
+        <li>There are no accounts, and your protocols and stocks are not sent anywhere: they stay on your device. When you are online, the page loads its fonts from Google Fonts, so Google receives the technical data of that request, such as your IP address.</li>
       </ul>
     </section>
 

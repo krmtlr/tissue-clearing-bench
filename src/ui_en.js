@@ -20,7 +20,7 @@ const GOAL_DESC = {
   none: 'Optical transparency and autofluorescent anatomy only.',
 };
 
-/* ---------- doku şekilleri (1 birim ≈ 0,1 mm × ölçek) ---------- */
+/* ---------- tissue shapes (1 unit ≈ 0.1 mm × scale) ---------- */
 function organoidPath() {
   let d = '';
   for (let i = 0; i <= 64; i++) {
@@ -68,7 +68,7 @@ const VIS = {
   whole_body: { scale: 1.15, mm: '≈ 6' },
 };
 
-/* ---------- uygulama durumu ---------- */
+/* ---------- application state ---------- */
 const app = { tissue: null, opts: null, S: null, steps: [], snaps: [], events: [], hist: [], sel: null, exam: false, last: {}, look: null, busy: false, stocks: [], openGroups: new Set() };
 const STOCK_KEY = 'clearing-bench.stocks.v1';
 function loadStocks() { try { const v = JSON.parse(localStorage.getItem(STOCK_KEY) || '[]'); return Array.isArray(v) ? v.filter(x => x && x.id && Array.isArray(x.rows)) : []; } catch (e) { return []; } }
@@ -77,7 +77,7 @@ app.stocks = loadStocks();
 const stockById = id => app.stocks.find(x => x.id === id);
 CB.stockLookup = id => stockById(id); // lets a stock use other stocks as components
 
-/* ---------- yardımcılar ---------- */
+/* ---------- helpers ---------- */
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
   document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
@@ -95,7 +95,7 @@ function confirmDlg(title, body, ok = 'Continue', cancel = 'Cancel') {
 function riOf(rid, conc) { const r = CB.R[rid]; const v = CB.val(r.ri, (conc ?? 100) / 100); return typeof v === 'number' ? v : null; }
 function stepTimeText(s) { return CB.fmtH(s.t) + (s.reps > 1 ? ` × ${s.reps}` : ''); }
 
-/* ---------- doku seçimi ---------- */
+/* ---------- tissue selection ---------- */
 function shapeSVG(t, size = 76) {
   const sh = SHAPES[t.shape]; const sc = VIS[t.id].scale * 0.52 * (size / 76);
   return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
@@ -184,7 +184,7 @@ function startSession(t, opts) {
   window.scrollTo({ top: 0 });
 }
 
-/* ---------- raf ---------- */
+/* ---------- shelf ---------- */
 function reagentCard(r) {
   const ri = riOf(r.id, r.concs ? r.concs[r.concs.length - 1] : null);
   const showRi = r.cat === 'rim' && ri;
@@ -310,7 +310,7 @@ function lastFromStep(s) {
     diluent: s.diluent || '', hood: !!s.hood, taped: !!s.taped, light: !!s.light, filtered: !!s.filtered, dark: !!s.dark, perf: !!s.perf, sonic: !!s.sonic, presto: !!s.presto };
 }
 
-/* ---------- şişe ---------- */
+/* ---------- vial ---------- */
 const VIAL_OUT = 'M 92 34 H 228 V 50 C 228 55 254 56 254 68 V 326 C 254 344 242 356 224 356 H 96 C 78 356 66 344 66 326 V 68 C 66 56 92 55 92 50 Z';
 const VIAL_IN = 'M 96 38 H 224 V 50 C 224 58 250 59 250 70 V 326 C 250 341 240 352 224 352 H 96 C 80 352 70 341 70 326 V 70 C 70 59 96 58 96 50 Z';
 const LIQ_TOP = 98;
@@ -426,7 +426,7 @@ function paintVial(lk) {
   const bb = $('#bubbles'); bb.setAttribute('opacity', lk.bubbles ? '0.8' : '0'); bb.setAttribute('fill', 'none'); bb.setAttribute('stroke', 'rgba(120,150,170,.8)');
 }
 
-/* ---------- göstergeler ---------- */
+/* ---------- gauges ---------- */
 function gaugeRow(label, v, txt, color) {
   return `<div class="g"><span class="lab">${label}</span><div class="meter"><i style="width:${pct(v)}%;${color ? `background:${color}` : ''}"></i></div><span class="val">${txt}</span></div>`;
 }
@@ -481,7 +481,7 @@ function renderReadout() {
   $('#vial-tag').innerHTML = tags.join('');
 }
 
-/* ---------- gözlem ve zaman çizelgesi ---------- */
+/* ---------- observations and timeline ---------- */
 function showObs(i, evs) {
   const list = evs || (i != null ? app.events[i] : null) || [];
   const st = i != null ? app.steps[i] : null;
@@ -537,7 +537,7 @@ function renderAll() {
   if (!$('#hintbar').hidden) showHint(true);
 }
 
-/* ---------- adım ayarları ---------- */
+/* ---------- step settings ---------- */
 function opt(v, label, sel) { return `<option value="${esc(v)}" ${sel ? 'selected' : ''}>${esc(label)}</option>`; }
 function abRowHTML(kind, en = {}) {
   if (kind === 'primary') {
@@ -608,7 +608,7 @@ function openStep(rid, src = null, edit = null) {
   const defaults = { primary: [{ target: app.tissue.id === 'cerebellum' ? 'calb' : 'neun', host: 'tavsan' }], secondary: [{ anti: 'tavsan', raised: 'esek', fluor: 'af647' }], nucdye: [{ dye: 'topro3' }], nanobody: [{ fp: app.opts.fpType || 'gfp', nb: (app.opts.fpType || 'gfp') === 'tdt' ? 'rba647n' : 'gba647n' }],
     hcrprobe: [{ rna: CB.RNAS.find(x => x.where.includes(app.tissue.id) && x.id !== 'actb') ? CB.RNAS.find(x => x.where.includes(app.tissue.id) && x.id !== 'actb').id : 'actb', init: 'B1' }], hcramp: [{ init: 'B1', fluor: 'af647' }] };
   const checks = [];
-  if (r.hood) checks.push(['hood', 'Worked in a fume hood', 'THF, DCM and DBE vapors must not be inhaled']);
+  if (r.hood) checks.push(['hood', 'Worked in a fume hood', 'Its vapors must not be inhaled']);
   if (r.h2o2) checks.push(['taped', 'Gas let out: tube opened slowly, or a small hole cut into the lid', 'H₂O₂ decomposes into water and oxygen and builds pressure in a closed tube']);
   if (rid === 'h2o2aq' || r.melBleach) checks.push(['light', 'Under light (LED illumination)', 'Light-assisted melanin bleaching (EyeDISCO, X-FaCT)', 'tech']);
   const tisNow = app.tissue;
@@ -871,7 +871,7 @@ function imagingNote() {
   return 'The final medium is not an RI-matching solution; transfer the sample into its imaging medium before light-sheet imaging.';
 }
 
-/* ---------- inkübasyon ---------- */
+/* ---------- incubation ---------- */
 function ringSVG(p) {
   const C = 2 * Math.PI * 15;
   return `<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="none" stroke="var(--line-2)" stroke-width="4"/>
@@ -974,7 +974,7 @@ function undo() {
   renderAll(); showObs(app.sel, app.sel == null ? [{ sev: 'info', text: 'Returned to the starting state.' }] : null);
 }
 
-/* ---------- ipucu ---------- */
+/* ---------- hint ---------- */
 function ctxNow() { return { tissue: app.tissue, goal: app.opts.goal, opts: app.opts, strict: app.exam }; }
 function showHint(keep) {
   const hb = $('#hintbar');
@@ -990,13 +990,15 @@ function showHint(keep) {
     nextTxt = `Next step: <b>${esc(n.name)}</b> (${esc(CB.stepLabel({ rid, conc: cc != null ? +cc : null }))}, ≥ ${CB.fmtH((tt ? tt[0] : n.min) * sc)}, ${n.temps.map(t => CB.TEMPS[t].label).join(' / ')}${how ? ', ' + how : ''})`;
   }
   const rec = h.flow.rec.map(id => CB.PROTO[id].name);
+  const alt = h.flow.alt.map(id => CB.PROTO[id].name);
+  if (h.flow.none && !app.steps.length) { hb.innerHTML = 'No method in this program is suitable for this goal in this tissue. Choose another imaging goal or tissue.'; hb.hidden = false; return; }
   const lead = app.steps.length ? `Closest route: <b>${esc(h.proto.name)}</b> <span class="badge b-${h.suit}">${CB.SUIT_LABEL[h.suit]}</span>. `
-    : rec.length ? `By the selection flowchart (adapted from Molbay et al., 2021): <b>${esc(rec.join(', '))}</b>. Suggested start: <b>${esc(h.proto.name)}</b>. ` : `Ideal methods for this tissue: <b>${esc(h.ideal.join(', ') || 'none')}</b>. `;
+    : rec.length || alt.length ? `${rec.length ? `By the selection flowchart (adapted from Molbay et al., 2021): <b>${esc(rec.join(', '))}</b>. ` : 'The methods of the selection flowchart (Molbay et al., 2021) do not suit this tissue. '}${alt.length ? `Rated ideal or suitable for this tissue: <b>${esc(alt.join(', '))}</b>. ` : ''}Suggested start: <b>${esc(h.proto.name)}</b>. ` : `Ideal methods for this tissue: <b>${esc(h.ideal.join(', ') || 'none')}</b>. `;
   hb.innerHTML = lead + nextTxt;
   hb.hidden = false;
 }
 
-/* ---------- kütüphane ---------- */
+/* ---------- library ---------- */
 // how a stage has to be delivered on this tissue (shown in the library table and the hint bar)
 function stageHow(s, t) {
   return [t.vasc && s.perfWB && 'through the vasculature', s.perfDye && t.perf && 'injected i.v. before perfusion', s.needSonic && 'sonicated', s.presto && 'PRESTO'].filter(Boolean).join(', ');
@@ -1014,13 +1016,13 @@ function flowHTML(ctx) {
   const f = CB.flowchart(ctx);
   return `<div class="flow">${f.path.map((x, i) => `<div class="flow-step"><span class="flow-n">${i + 1}</span><div><div class="flow-q">${esc(x.q)}</div><div class="flow-a">${esc(x.a)}</div></div></div>`).join('')}</div>
     <div><p class="eyebrow" style="margin:6px 0">Recommended methods · ${esc(ctx.tissue.name)}</p>
-    <div class="suitgrid">${f.rec.length ? f.rec.map(id => { const P = CB.PROTO[id]; const s = CB.suitFor(P, ctx.tissue)[0]; return `<button class="chipbtn" data-p="${id}"><span>${esc(P.name)}</span><span class="badge b-${s}">${CB.SUIT_LABEL[s]}</span></button>`; }).join('') : '<p class="note" style="margin:0">Small dyes (lectin, dextran, PI) are used together with one of the methods below; for clearing only, choose a method suited to the tissue.</p>'}</div></div>
+    <div class="suitgrid">${f.rec.length || f.alt.length ? f.rec.concat(f.alt).map(id => { const P = CB.PROTO[id]; const s = CB.suitFor(P, ctx.tissue)[0]; return `<button class="chipbtn" data-p="${id}"><span>${esc(P.name)}</span><span class="badge b-${s}">${CB.SUIT_LABEL[s]}</span></button>`; }).join('') : f.none ? '<p class="note" style="margin:0">No method in this program is suitable for this goal in this tissue. Choose another imaging goal or tissue.</p>' : '<p class="note" style="margin:0">Small dyes (lectin, dextran, PI) are used together with one of the methods below; for clearing only, choose a method suited to the tissue.</p>'}</div>${f.alt.length ? '<p class="note" style="margin:6px 0 0">No method of this flowchart branch is rated better than limited for this tissue, so the methods rated ideal or suitable for it in this program are listed too.</p>' : ''}</div>
     <p class="note" style="margin:0">Adapted from the decision tree of Molbay et al. (2021, <i>A guidebook for DISCO tissue clearing</i>, Figure 5). Added to its branches: the MACS® Clearing Kit and MACS Deep Clearing Kit (Miltenyi Biotec application protocols), the methanol-free iDISCO pretreatment (iDISCO+ bench protocol, Dec 2016), wildDISCO (Mai et al., 2024) and an RNA branch (TRISCO, Li et al., 2026). The goal and fluorescent protein options are set when you go to the bench.</p>`;
 }
 function openLibrary(pid, tab) {
   const d = $('#dlg-lib'); const t = app.tissue; const ctx = ctxNow();
   app.libTab = tab || app.libTab || 'methods';
-  const firstRec = CB.flowchart(ctx).rec.find(id => CB.suitFor(CB.PROTO[id], t)[0] !== 'uygunsuz');
+  const fl = CB.flowchart(ctx); const firstRec = fl.alt[0] || fl.rec[0];
   pid = pid || app.libPid || firstRec || (CB.SIM.find(p => CB.suitFor(p, t)[0] === 'ideal') || CB.SIM[0]).id;
   app.libPid = pid;
   const P = CB.PROTO[pid]; const su = CB.suitFor(P, t);
@@ -1110,7 +1112,7 @@ function resetSteps() {
   renderAll();
 }
 
-/* ---------- protokol metni ---------- */
+/* ---------- protocol text ---------- */
 function protocolText() {
   const t = app.tissue;
   const lines = [`Tissue clearing protocol: ${tisLabel(t)} (${t.sub}); ${t.prefixed ? 'formalin-fixed' : app.opts.perfused ? 'perfused' : 'unperfused'}; goal: ${goalLabel(app.opts)}`];
@@ -1138,7 +1140,7 @@ async function copyProtocol() {
   }
 }
 
-/* ---------- değerlendirme ---------- */
+/* ---------- evaluation ---------- */
 const VERDICT = { basarili: 'Successful', kismi: 'Partial success', basarisiz: 'Failed' };
 function evaluateNow() {
   if (app.busy) return;
@@ -1215,7 +1217,7 @@ function depthProfile(o) {
   return { att: y => Math.exp(-at(tau, y)), blur: y => 1 - Math.exp(-at(sct, y)), ss };
 }
 
-/* ---------- ışık tabakası çizimi ---------- */
+/* ---------- light-sheet drawing ---------- */
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function hash(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const DENS = { nuclei: 34, dense: 46, sparse: 3, cells: 4.5, astro: 4, micro: 3.4, fibers: 0.5, tracts: 0.18, vessels: 0.3, arteries: 0.14, puncta: 40, neurons: 1.6, auto: 30, purkinje: 0.28 };
@@ -1289,7 +1291,7 @@ function drawScope(cv, S, res, goal) {
   g.font = '600 12px IBM Plex Sans, system-ui, sans-serif'; g.fillStyle = '#c7d3da';
   g.fillText('XZ section · surface to opposite surface', P.xz.x, 17); g.fillText('XY · near surface', P.s.x, 17); g.fillText('XY · tissue core', P.c.x, P.c.y - 9);
   for (const k of ['xz', 's', 'c']) { const p = P[k]; g.fillStyle = '#000'; g.fillRect(p.x, p.y, p.w, p.h); }
-  // kanallar
+  // channels
   let chans;
   if (goal === 'none' || !res.panel.channels.length) chans = [{ label: 'Autofluorescence', ch: '488', pattern: 'auto', pen: { e: 1, c: 1 }, health: 1, inTissue: true, auto: true }];
   else chans = res.panel.channels.slice();
@@ -1305,13 +1307,13 @@ function drawScope(cv, S, res, goal) {
     const xzH = P.xz.h; const toY = py => py / xzH * 2;
     const elsXZ = genEls(c.pattern, rng(seed), P.xz.w, xzH);
     drawEls(g, elsXZ, color, P.xz.x, P.xz.y, py => amp * penAt(toY(py)) * prof.att(toY(py)), py => prof.blur(toY(py)));
-    // XY dilimleri
+    // XY slices
     for (const [k, yy] of [['s', 0.12], ['c', 1.0]]) {
       const p = P[k]; const els = genEls(c.pattern, rng(seed ^ (k === 's' ? 0x9e37 : 0x51ab)), p.w, p.h);
       const I = amp * penAt(yy) * prof.att(yy); const B = prof.blur(yy);
       drawEls(g, els, color, p.x, p.y, () => I, () => B);
     }
-    // arka plan
+    // background
     if (!c.auto && !c.fp) {
       const bg = (blockBg + unb * 0.3) * amp;
       g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = clamp(bg * 0.12); g.fillStyle = color;
@@ -1326,7 +1328,7 @@ function drawScope(cv, S, res, goal) {
   };
   if (S.flags.aggregates) { const sc = chans.find(c => !c.fp && !c.dye && !c.auto); if (sc) sprinkle(CB.CH_COLOR[sc.ch], 77, 2600, 1.8, 4, 'Bright dots: unfiltered secondary aggregates'); }
   if (S.tissue.lipofuscin) sprinkle('#e8d27a', 91, 1800, 1, 2.6, 'Lipofuscin autofluorescence (488–561 nm)');
-  // saçılma sisi
+  // scattering haze
   g.save(); g.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 40; i++) {
     const y0 = i / 40 * 2, b = prof.blur(y0), a = prof.att(y0);
@@ -1334,7 +1336,7 @@ function drawScope(cv, S, res, goal) {
     g.fillRect(P.xz.x, P.xz.y + i / 40 * P.xz.h, P.xz.w, P.xz.h / 40 + 1);
   }
   g.restore();
-  // ölçek ve etiketler
+  // scale bar and labels
   const Lmm = 2 * S.tissue.L * S.size; const pxPerMm = P.xz.h / Lmm;
   const opts = [0.1, 0.2, 0.5, 1, 2, 5]; let bar = opts[0]; for (const v of opts) if (v * pxPerMm <= P.xz.w * 0.3) bar = v;
   g.strokeStyle = '#e6edf1'; g.lineWidth = 3; g.beginPath(); g.moveTo(P.xz.x + P.xz.w - 16 - bar * pxPerMm, P.xz.y + P.xz.h - 14); g.lineTo(P.xz.x + P.xz.w - 16, P.xz.y + P.xz.h - 14); g.stroke();
@@ -1346,7 +1348,7 @@ function drawScope(cv, S, res, goal) {
   const lg = $('#scope-legend'); if (lg) lg.innerHTML = leg.join('') + `<span style="color:#8fa1ad">Thickness ${num(Lmm, 1)} mm · scale and signal are simulated</span>`;
 }
 
-/* ---------- olaylar ---------- */
+/* ---------- events ---------- */
 function bind() {
   $('#search').addEventListener('input', renderShelf);
   const vb = $('#vialbox');

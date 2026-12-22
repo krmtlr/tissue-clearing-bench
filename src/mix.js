@@ -188,7 +188,7 @@ const PHYS = {
   dserum: { eta: 1.6 }, gserum: { eta: 1.6 }, thioglycerol: { eta: 30 }, vite: { eta: 4000 }, tea: { eta: 0.36, bp: 89 }, pegmma: { eta: 40 },
   quadrol: { eta: 5000, haz: ['irritant'] }, bdea: { eta: 40, rho: 0.986 }, nmdea: { eta: 100, haz: ['irritant'] }, teoa: { eta: 600, mp: 21.5 },
   theed: { eta: 5000 }, mea: { eta: 21, mp: 10.4 }, methylimid: { eta: 2, haz: ['corrosive', 'toxic'] }, ammonia: { eta: 1.0, bp: 38 },
-  glycerol: { eta: 1000 }, formamide: { eta: 3.3, haz: ['reproductive toxicant'] }, omnipaque: { eta: 20, ri: 1.457, rho: 1.406 },
+  glycerol: { eta: 1000 }, formamide: { eta: 3.3, hood: true, haz: ['reproductive toxicant'] }, omnipaque: { eta: 20, ri: 1.457, rho: 1.406 },
   h2o2: { eta: 1.1, ri: 1.35 }, formic: { eta: 1.6, mp: 8.3, bp: 101 }, macsAb10: { eta: 1.2 },
   // solids
   nacl: { psv: 0.3, solMax: 31 }, kcl: { psv: 0.37, solMax: 28 }, na2hpo4: { psv: 0.3, solMax: 7 }, kh2po4: { psv: 0.4, solMax: 20 },

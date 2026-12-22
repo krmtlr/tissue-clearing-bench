@@ -1,8 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><title>Tissue Clearing Bench</title><meta name="description" content="Free browser-based teaching simulator for tissue clearing and light-sheet imaging: prepare solutions, build a clearing protocol step by step and see a simulated light-sheet image."><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('tcb-gate');</script>
 <script>(function () { try { var t = localStorage.getItem('tcb-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
-<title>Tissue Clearing Bench</title>
 <!-- Tissue Clearing Bench. Copyright (c) 2026 Atalar K. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). Cite as https://doi.org/10.5281/zenodo.25208475. Commercial use requires the author's written permission. -->
 <meta name="author" content="Atalar K.">
 <meta name="copyright" content="© 2026 Atalar K. CC BY-NC 4.0">
@@ -252,7 +251,7 @@ a.btn { color: var(--ink); text-decoration: none; }
 }
 .model-note { margin-top: 12px !important; font-size: 13px; color: var(--faint) !important; }
 
-/* ---- raf ---- */
+/* ---- shelf ---- */
 .shelf { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); max-height: calc(100vh - 92px); display: flex; flex-direction: column; overflow: hidden; }
 .shelf-h { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
 .search { width: 100%; padding: 7px 10px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--surface-2); }
@@ -270,7 +269,7 @@ a.btn { color: var(--ink); text-decoration: none; }
 .haz { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .haz span { font-size: 10.5px; padding: 1px 6px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); }
 
-/* ---- diyaloglar ---- */
+/* ---- dialogs ---- */
 dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
 dialog::backdrop { background: rgba(8,16,22,.45); }
 dialog.wide { width: min(1040px, calc(100vw - 24px)); }
@@ -547,7 +546,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const sq = x => x * x;
 const val = (x, c) => (typeof x === 'function' ? x(c) : x);
 
-/* ---------- Sıcaklık ---------- */
+/* ---------- Temperature ---------- */
 const TEMPS = {
   '4':  { label: '4 °C',  short: '4°', c: 4, diff: 0.7,  rx: 0.35, ab: 0.45, fixTau: 10 },
   'RT': { label: 'RT', short: 'RT', c: 22, diff: 1.0,  rx: 1.0,  ab: 1.0,  fixTau: 5 },
@@ -558,7 +557,7 @@ const TEMPS = {
 };
 const TEMP_ORDER = ['4', 'RT', '30', '37', '50', '70'];
 
-/* ---------- Dokular ---------- */
+/* ---------- Tissues ---------- */
 const NEURAL = ['mouse_brain', 'cerebellum', 'rat_brain', 'brain_slice', 'thin_slice', 'spinal_cord', 'human_block'];
 const TISSUES = [
   { id: 'mouse_brain', name: 'Mouse brain', sub: 'Whole brain · C57BL/6', species: 'fare', L: 3.0, lipid: 1.0, heme: [0.05, 0.6], ca: 0, mel: 0, frag: 0.5, perf: true, shape: 'brain', dims: '≈ 13 × 10 × 6 mm',
@@ -628,7 +627,7 @@ const RAT_ORGAN = {
   }
 }
 
-/* ---------- Reaktifler ---------- */
+/* ---------- Reagents ---------- */
 const CATS = [
   { id: 'fix', name: 'Fixation and buffers' },
   { id: 'dehyd', name: 'Dehydration series' },
@@ -645,7 +644,7 @@ const HFRUIT_RI = [1.380, 1.394, 1.422, 1.451, 1.480, 1.500]; // volume-additive
 const reg = o => { R[o.id] = Object.assign({ rho: 1.0, visc: 1, size: 1, kL: 0, kH: 0, kC: 0, kM: 0, fp: 0, ag: 0, cap: 0.3, haz: [] }, o); };
 const AQ = 'aq';
 
-reg({ id: 'pfa4', cat: 'fix', name: '4% PFA', full: '4% paraformaldehyde (in PBS)', phase: AQ, ri: 1.34, rho: 1.01, haz: ['toxic'],
+reg({ id: 'pfa4', cat: 'fix', name: '4% PFA', full: '4% paraformaldehyde (in PBS)', phase: AQ, hood: true, ri: 1.34, rho: 1.01, haz: ['toxic'],
   desc: 'Cross-links proteins through methylene bridges. Used for post-fixation after perfusion or for immersion fixation.' });
 reg({ id: 'pbs', cat: 'fix', name: 'PBS', full: 'Phosphate-buffered saline (1×)', phase: AQ, ri: 1.335, rho: 1.005, wash: true, desc: 'Aqueous wash and storage buffer.' });
 reg({ id: 'ptx', cat: 'fix', name: 'PTx.2', full: 'PBS + 0.2% Triton X-100', phase: AQ, ri: 1.335, rho: 1.005, wash: true, kL: 0.0015, cap: 1, desc: 'Detergent wash buffer; mild permeabilization.' });
@@ -676,10 +675,10 @@ reg({ id: 'etoh', cat: 'dehyd', name: 'Ethanol', full: 'Ethanol series', phase: 
 reg({ id: 'propanol', cat: 'dehyd', name: '1-Propanol', full: '1-Propanol series (pH 9, triethylamine)', phase: 'alc', concs: [30, 50, 70, 100], bp: 97.0, bpMin: 0.7,
   ri: c => lerp(1.333, 1.385, c), rho: c => lerp(1, 0.80, c), kL: c => 0.06 * c * c, cap: 0.6, fp: c => 0.004 * c, size: c => 1 - 0.08 * c, haz: ['flammable'],
   desc: '2ECi dehydration; basic pH preserves fluorescent proteins better than ECi.' });
-reg({ id: 'thf', cat: 'dehyd', name: 'THF', full: 'Tetrahydrofuran (diluted in water)', phase: 'alc', concs: [30, 50, 70, 80, 90, 96, 100], hood: true, bp: 66, bpMin: 0.7,
+reg({ id: 'thf', cat: 'dehyd', name: 'THF', full: 'Tetrahydrofuran (diluted in water)', phase: 'alc', concs: [30, 50, 70, 80, 90, 96, 100], hood: true, bp: 66, bpMin: 0.3,
   ri: c => lerp(1.333, 1.407, c), rho: c => lerp(1, 0.89, c), kL: c => 0.15 * Math.pow(c, 0.3), cap: 0.9, fp: c => 0.004 + 0.008 * c, size: c => 1 - 0.12 * c,
   haz: ['toxic', 'flammable', 'peroxide former'], desc: 'Dehydrates and delipidates. Forms peroxides; use fresh and in a fume hood.' });
-reg({ id: 'thf9', cat: 'dehyd', name: 'THF (basic, 4 °C)', full: 'THF series at pH 9.0 with triethylamine (FDISCO; Fast 3D Clear also adds BHT)', phase: 'alc', concs: [50, 70, 80, 90, 100], hood: true, bp: 66, bpMin: 0.7,
+reg({ id: 'thf9', cat: 'dehyd', name: 'THF (basic, 4 °C)', full: 'THF series at pH 9.0 with triethylamine (FDISCO; Fast 3D Clear also adds BHT)', phase: 'alc', concs: [50, 70, 80, 90, 100], hood: true, bp: 66, bpMin: 0.3,
   ri: c => lerp(1.333, 1.407, c), rho: c => lerp(1, 0.89, c), kL: c => 0.13 * Math.pow(c, 0.3), cap: 0.9, fp: c => 0.0008 * c, size: c => 1 - 0.12 * c,
   haz: ['toxic', 'flammable', 'peroxide former'], desc: 'FDISCO: pH 9.0 and 4 °C slow the quenching of fluorescent proteins (Qi et al., 2019).' });
 reg({ id: 'tb', cat: 'dehyd', name: 'tert-Butanol', full: 'tert-Butanol (tB) series', phase: 'alc', concs: [30, 50, 70, 80, 90, 96, 100], bp: 82.3, bpMin: 0.7,
@@ -721,7 +720,7 @@ reg({ id: 'quadrol', basic: true, cat: 'bleach', name: '25% Quadrol', full: '25%
 reg({ id: 'edta', cat: 'decal', name: 'EDTA', full: '10–20% EDTA (pH 7–8)', phase: AQ, ri: 1.35, rho: 1.04, kC: 0.0015, kH: 0.003, desc: 'Slow, antigen-friendly decalcification by chelating calcium.' });
 reg({ id: 'formic', cat: 'decal', name: 'Formic acid', full: '10% formic acid', phase: AQ, ri: 1.34, rho: 1.02, kC: 0.02, fp: 0.3, ag: 0.01, harsh: true, acid: true, haz: ['corrosive'], desc: 'Rapid acid decalcification.' });
 
-reg({ id: 'hydrogel', cat: 'gel', name: 'Hydrogel A4P4', full: '4% acrylamide, 0.05% bis, 4% PFA, 0.25% VA-044 (CLARITY)', phase: AQ, ri: 1.345, rho: 1.01, visc: 2.5, gel: true, haz: ['toxic'],
+reg({ id: 'hydrogel', cat: 'gel', name: 'Hydrogel A4P4', full: '4% acrylamide, 0.05% bis, 4% PFA, 0.25% VA-044 (CLARITY)', phase: AQ, hood: true, ri: 1.345, rho: 1.01, visc: 2.5, gel: true, haz: ['toxic'],
   desc: 'Infused into the tissue at 4 °C and polymerized by heat; links proteins into a mesh.' });
 reg({ id: 'hydrogelP0', cat: 'gel', name: 'Hydrogel A4P0', full: '4% acrylamide, 0.25% VA-044, no PFA (PACT)', phase: AQ, ri: 1.343, rho: 1.01, visc: 2, gel: true, haz: ['toxic'],
   desc: 'Looser mesh; faster SDS and antibody diffusion.' });
@@ -733,9 +732,9 @@ reg({ id: 'n2embed', cat: 'gel', name: 'Vacuum / N₂ embedding', full: 'Oxygen 
   desc: 'Oxygen stops radical polymerization, so the tube is degassed and filled with nitrogen. Woo et al., 2020 keep embryos in the VA-044 solution under vacuum and N₂ for 1 h at 37 °C (at RT for E7.5–E9.5 embryos on a glass slide); Woo et al., 2016 flush with nitrogen for 10 min and go straight into the 37 °C clearing bath.' });
 reg({ id: 'polymerize', cat: 'gel', name: 'Polymerization', full: 'Heat polymerization (O₂-free, vacuum/N₂)', phase: 'proc', desc: 'Turns the infused hydrogel monomer into a mesh inside the tissue.' });
 reg({ id: 'etc', cat: 'gel', name: 'ETC', full: 'Electrophoretic tissue clearing (in SDS buffer)', phase: 'proc', desc: 'An electric field drives SDS micelles rapidly through the tissue.' });
-reg({ id: 'switchOff', cat: 'gel', name: 'SWITCH-off', full: 'pH 3 buffer (PBS / HCl / KHP) + 4–10% glutaraldehyde', phase: AQ, ri: 1.34, rho: 1.01, haz: ['toxic'], switchOff: true,
+reg({ id: 'switchOff', cat: 'gel', name: 'SWITCH-off', full: 'pH 3 buffer (PBS / HCl / KHP) + 4–10% glutaraldehyde', phase: AQ, hood: true, ri: 1.34, rho: 1.01, haz: ['toxic'], switchOff: true,
   desc: 'Low pH suppresses the glutaraldehyde reaction so the reagent spreads evenly through the tissue.' });
-reg({ id: 'switchOn', cat: 'gel', name: 'SWITCH-on', full: 'PBS pH 7.4 + 1–4% glutaraldehyde', phase: AQ, ri: 1.335, rho: 1.005, haz: ['toxic'], switchOn: true,
+reg({ id: 'switchOn', cat: 'gel', name: 'SWITCH-on', full: 'PBS pH 7.4 + 1–4% glutaraldehyde', phase: AQ, hood: true, ri: 1.335, rho: 1.005, haz: ['toxic'], switchOn: true,
   desc: 'At neutral pH a glutaraldehyde–protein network forms (tissue gel).' });
 reg({ id: 'shieldOff', cat: 'gel', name: 'SHIELD-OFF', full: 'P3PE (GE38) polyepoxide in ice-cold PBS (4 °C)', phase: AQ, ri: 1.34, rho: 1.01, haz: ['irritant'], shieldOff: true,
   desc: 'The polyepoxide spreads into the tissue without reacting at low temperature.' });
@@ -797,10 +796,10 @@ reg({ id: 'fruit', cat: 'rim', name: 'FRUIT', full: 'Fructose series (35–100% 
 reg({ id: 'seedb2', cat: 'rim', name: 'SeeDB2', full: 'Iohexol + 2% saponin: 1/3 and 1/2 Omnipaque 350, SeeDB2G (Omnipaque 350, n 1.46), SeeDB2S (Histodenz in Tris-EDTA, n 1.52)', phase: AQ, concs: [33, 50, 100, 150],
   ri: c => (c > 1.2 ? 1.518 : c > 0.9 ? 1.46 : c > 0.45 ? 1.398 : 1.375), rho: c => (c > 1.2 ? 1.6 : lerp(1.0, 1.41, c)), visc: c => (c > 1.2 ? 6 : 4), size: 1.0, perm: true, rim: c => c > 0.9,
   desc: 'SeeDB2G (n 1.46) suits glycerol objectives, SeeDB2S (n 1.52) oil objectives. Preserves fine structures; prolonged saponin damages thin slices.' });
-reg({ id: 'formpeg', cat: 'rim', name: 'Formamide / PEG', full: 'Formamide + PEG (ClearT2): 25%/10% and 50%/20%', phase: AQ, concs: [25, 50],
+reg({ id: 'formpeg', cat: 'rim', name: 'Formamide / PEG', full: 'Formamide + PEG (ClearT2): 25%/10% and 50%/20%', phase: AQ, hood: true, concs: [25, 50],
   ri: c => (c > 0.4 ? 1.42 : 1.375), rho: 1.08, visc: 2, fp: 0.002, kL: 0.002, hyper: c => 0.5 * c, size: 1.0, rim: c => c > 0.4, haz: ['toxic', 'reproductive toxicant'],
   desc: 'ClearT2 (Kuwajima et al., 2013): formamide mixed 1:1 with 40% (w/v) PEG 8000 in water gives 50% formamide / 20% PEG; diluted 1:1 again for the 25%/10% step. PEG stabilizes protein conformation, so GFP and antibody labels survive the formamide.' });
-reg({ id: 'rtf', cat: 'rim', name: 'RTF', full: 'Triethanolamine / formamide / water: R1 30:40:30, R2 60:25:15, R3 70:15:15 (v/v)', phase: AQ, concs: [1, 2, 3],
+reg({ id: 'rtf', cat: 'rim', name: 'RTF', full: 'Triethanolamine / formamide / water: R1 30:40:30, R2 60:25:15, R3 70:15:15 (v/v)', phase: AQ, hood: true, concs: [1, 2, 3],
   ri: c => [1.424, 1.453, 1.457][Math.round(c * 100) - 1] || 1.457, rho: 1.1, visc: 3, kL: 0.004, cap: 1, fp: 0.002, size: 1.0, rim: c => c > 0.025, haz: ['toxic'],
   desc: 'Fast aqueous clearing; GFP is preserved.' });
 reg({ id: 'scaleA2', cat: 'rim', name: 'ScaleA2', full: '4 M urea + 10% glycerol + 0.1% Triton X-100', phase: AQ, ri: 1.38, rho: 1.08, visc: 2, kL: 0.0012, cap: 1, size: 1.35, rim: true,
@@ -948,7 +947,7 @@ reg({ id: 'cubicNuc', cat: 'label', name: 'CUBIC nuclear staining buffer', full:
   desc: 'Diluent for 3D nuclear dyes in CUBIC-HV (SYTOX-G, BOBO-1, RedDot2, PI): 3–5 days at 37 °C. The salt stops cationic dyes from binding unspecifically.' });
 reg({ id: 'hepestsc', cat: 'label', name: 'HEPES-TSC', full: '10 mM HEPES pH 7.5 + 10% (v/v) Triton X-100 + 200 mM NaCl + 0.5% (w/v) casein', phase: AQ, ri: 1.35, rho: 1.02, kL: 0.004, cap: 1, perm: true, block: true,
   desc: 'CUBIC-HV 3D immunostaining buffer: one-step staining with dye-conjugated primaries or primary–Fab complexes at 32 °C for 3–5 days, then 4 °C. A separate secondary reaches the core poorly.' });
-reg({ id: 'fa1', cat: 'fix', name: '1% Formaldehyde', full: '1% formaldehyde in 0.1 M phosphate buffer (post-fixation of stained tissue)', phase: AQ, ri: 1.336, rho: 1.005, fixer: true, haz: ['toxic'],
+reg({ id: 'fa1', cat: 'fix', name: '1% Formaldehyde', full: '1% formaldehyde in 0.1 M phosphate buffer (post-fixation of stained tissue)', phase: AQ, hood: true, ri: 1.336, rho: 1.005, fixer: true, haz: ['toxic'],
   desc: 'Post-fixation after staining (CUBIC-HV: 5–24 h at 25 °C) so that the antibodies stay bound during RI matching.' });
 // Ce3D
 reg({ id: 'ce3d', cat: 'rim', name: 'Ce3D clearing solution', full: '22% (w/v) N-methylacetamide + 86% (w/v) Histodenz + 0.1% Triton X-100 + 0.5% 1-thioglycerol (n 1.495–1.505)', phase: AQ, ri: 1.50, rho: 1.45, visc: 9, kL: 0.0015, cap: 1, fp: 0.0003, size: 1.0, rim: true, hood: true, haz: ['reproductive toxicant'],
@@ -1027,7 +1026,7 @@ reg({ id: 'msal', cat: 'rim', name: 'Methyl salicylate', full: 'Methyl salicylat
   comp: c => ({ w: 0, a: 1 - c, h: c }), ri: c => lerp(1.329, 1.536, c), rho: c => lerp(0.79, 1.17, c), visc: 2, kL: 0.12, cap: 0.6, fp: 0.15, size: 0.9, rim: c => c > 0.95, hood: true, haz: ['harmful'],
   desc: 'FLASH clearing: 30 min per step from 100% methanol until the sample sinks (n 1.536). Keep cleared samples at room temperature in the dark; cold makes them cloudy. Quenches fluorescent proteins.' });
 // PAA/PSS, HEMA-AAm, See-Star
-reg({ id: 'hydrogelSS', cat: 'gel', name: 'PAA/PSS monomer', full: '0.56 M acrylamide and/or sodium styrenesulfonate + bis-acrylamide / divinylbenzenesulfonate cross-linkers + 7.7 mM VA-044 + 4% PFA in PBS', phase: AQ, ri: 1.35, rho: 1.03, visc: 2, gel: true, ssGel: true, fixer: true, haz: ['toxic'],
+reg({ id: 'hydrogelSS', cat: 'gel', name: 'PAA/PSS monomer', full: '0.56 M acrylamide and/or sodium styrenesulfonate + bis-acrylamide / divinylbenzenesulfonate cross-linkers + 7.7 mM VA-044 + 4% PFA in PBS', phase: AQ, hood: true, ri: 1.35, rho: 1.03, visc: 2, gel: true, ssGel: true, fixer: true, haz: ['toxic'],
   desc: 'One-shot double-network hydrogel (2019): 4 °C for 24 h, then 37 °C for 24 h. The anionic styrenesulfonate network swells strongly and opens the pores, so SDS removes lipids faster than in an acrylamide-only gel.' });
 reg({ id: 'eglycol', cat: 'rim', name: 'Ethylene glycol', full: 'Ethylene glycol, neat (n 1.431)', phase: AQ, ri: 1.431, rho: 1.11, visc: 16, size: 0.95, rim: true, haz: ['harmful'],
   desc: 'Final RI adjustment of the PAA/PSS-cleared tumor slices (1 h).' });
@@ -1035,7 +1034,7 @@ reg({ id: 'atptde', cat: 'rim', name: 'Antipyrine / TDE solution', full: 'Antipy
   desc: 'HEMA-AAm protocol (2025): stained tissue is cleared in it for 24 h at 37 °C. Keep the water content at 20–25% and the room humidity below 60%. TDE is volatile and irritating: fume hood.' });
 reg({ id: 'hemaaam', cat: 'rim', name: 'HEMA-AAm embedding', full: 'Prepolymer: HEMA : PEGDA 700 (15:1 mol) + acrylamide in the antipyrine/TDE solution, + VA-044; 37 °C for 24 h', phase: AQ, ri: 1.505, rho: 1.2, visc: 12, fp: 0.0004, size: 0.97, rim: true, embed: true, haz: ['toxic', 'sensitizer'],
   desc: 'Polymerizes into a tough, high-RI copolymer around and through the cleared tissue (tissue–gel co-clearing); the block can be imaged in 3D and then cryosectioned.' });
-reg({ id: 'seestarfix', cat: 'fix', name: 'See-Star fixative', full: '4% PFA + 30% acrylamide in 3× PBS (no initiator)', phase: AQ, ri: 1.39, rho: 1.06, fixer: true, haz: ['toxic'],
+reg({ id: 'seestarfix', cat: 'fix', name: 'See-Star fixative', full: '4% PFA + 30% acrylamide in 3× PBS (no initiator)', phase: AQ, hood: true, ri: 1.39, rho: 1.06, fixer: true, haz: ['toxic'],
   desc: 'See-Star fixation (Clarke et al., 2024): overnight at 4 °C. The high acrylamide concentration binds into the proteins and keeps fragile, calcified animals intact through decalcification.' });
 
 const concLabel = (rid, conc) => {
@@ -1057,7 +1056,7 @@ const stepLabel = s => {
   return (cl ? cl + ' ' : '') + r.name;
 };
 
-/* ---------- Antikor paneli ---------- */
+/* ---------- Antibody panel ---------- */
 const HOSTS = { tavsan: 'Rabbit', fare: 'Mouse', tavuk: 'Chicken', keci: 'Goat', sican: 'Rat', koyun: 'Sheep' };
 // goat and sheep IgG are closely related: anti-goat secondaries bind sheep IgG and the reverse
 const IGFAM = { koyun: 'keci' };
@@ -1201,7 +1200,7 @@ const NB = Object.fromEntries(NANOBODIES.map(n => [n.id, n]));
 const CH_COLOR = { '405': '#6f8dff', '488': '#4ade80', '561': '#fbbf24', '594': '#fb7185', '640': '#e879f9', '785': '#a78bfa' };
 const CH_NAME = { '405': '405 nm', '488': '488 nm', '561': '561 nm', '594': '594 nm', '640': '640 nm', '785': '785 nm' };
 
-/* ---------- Durum ---------- */
+/* ---------- State ---------- */
 const ZONES = { e: { dl: 0.3 }, c: { dl: 1 } };
 function newState(tissue, opts) {
   const fix0 = tissue.prefixed ? 1 : opts.perfused ? 0.65 : 0;
@@ -1235,7 +1234,7 @@ function exchangeComp(Z, t, p) {
   }
 }
 
-/* ---------- Optik ---------- */
+/* ---------- Optics ---------- */
 function zoneOptics(S, z) {
   const Z = S.zones[z], tis = S.tissue;
   const lipN = Math.min(3, Z.lip * tis.lipid);
@@ -1280,7 +1279,7 @@ function metrics(S) {
   return { T: o.T, Te: o.Te, Tc: o.Tc, o, lip: avg('lip'), heme: avg('heme'), ca: avg('ca'), mel: avg('mel'), fix: avg('fix'), comp, ri: avg('ri'), size: S.size, integ: S.integ, fp: S.fp, floats };
 }
 
-/* ---------- Adım uygulama ---------- */
+/* ---------- Applying a step ---------- */
 function applyStep(S, step) {
   const r = R[step.rid]; const T = TEMPS[step.temp]; const c = step.conc != null ? step.conc / 100 : 1;
   const reps = step.reps || 1; const tt = step.t * reps; const ag = (step.agit ? 1.3 : 1) * (step.sonic ? 3 : 1);
@@ -1293,7 +1292,7 @@ function applyStep(S, step) {
   const safety = text => { S.safety.push({ step: S.n, text }); say('bad', 'Safety: ' + text); };
 
   // safety rules
-  if (r.hood && !step.hood) safety(`${r.name} was used outside a fume hood; THF, DCM and DBE vapors must not be inhaled.`);
+  if (r.hood && !step.hood) safety(`${r.name} was used outside a fume hood; its vapors must not be inhaled.`);
   if (r.h2o2 && !step.taped) safety('H₂O₂ decomposes into water and oxygen, so the closed tube builds pressure: open it slowly and let the gas escape (safety data sheets for 30% H₂O₂ ask for containers that let internal pressure escape; EyeCi cuts a small hole into the tube lid).');
   if (r.acid && (S.zones.e.az > 0.1 || S.zones.c.az > 0.1)) safety('Azide-containing tissue/buffer met an acid: toxic HN₃ gas is released. Wash out the azide first; collect the waste separately.');
   if (r.acid && r.azide) safety('Sodium azide and acid in the same solution: toxic HN₃ gas is released. Never mix an azide-containing buffer with acid.');
@@ -1436,7 +1435,7 @@ function applyStep(S, step) {
       (step.entries || []).forEach(en => { if (tsp && en.host === tsp) say('bad', `Host restriction: a ${HOSTS[en.host].toLowerCase()} primary is not used on ${HOSTS[tsp].toLowerCase()} tissue.`); });
     }
   } else {
-    /* --- ortam değişimi --- */
+    /* --- change of medium --- */
     const comp = r.comp ? val(r.comp, c) : r.phase === 'alc' ? { w: 1 - c, a: c, h: 0 } : r.phase === 'hyd' ? { w: 0, a: 0, h: 1 } : { w: 1, a: 0, h: 0 };
     const ri = val(r.ri, c), rho = val(r.rho, c), visc = val(r.visc, c);
     let frozen = false;
@@ -1508,7 +1507,7 @@ function applyStep(S, step) {
       else if (comp.h === 0 && Z.h > 0.02) block = clamp(Z.h * 4);
       Z.ri += (ri - Z.ri) * p * (1 - block);
       Z.rho += (rho - Z.rho) * p;
-      // delipidasyon: çözücü kapasitesi her taze değişimde sınırlı (lipitçe zengin dokuda doyma)
+      // delipidation: each fresh change of solvent has a limited capacity (it saturates in lipid-rich tissue)
       let kL = val(r.kL, c) || 0;
       if (r.phase === 'hyd') kL *= sq(1 - Z.w);
       // the anionic styrenesulfonate network swells and opens the pores, so SDS works faster than in polyacrylamide (Koda et al., 2019)
@@ -1643,7 +1642,7 @@ function applyStep(S, step) {
   return ev;
 }
 
-/* ---------- Protokol yapı taşları ---------- */
+/* ---------- Building blocks of the protocols ---------- */
 const st = (acc, name, min, max, temps, o = {}) => Object.assign({ acc: Array.isArray(acc) ? acc : [acc], name, min, max, temps }, o);
 const FIX = () => st('pfa4', 'Post-fixation (4% PFA)', 12, 48, ['4', 'RT'], { crit: true, strictMax: 96, fix: true });
 const DECAL = (mn, mx) => st('edta', 'Decalcification (EDTA)', mn, mx, ['37', 'RT'], { only: ['femur'], req: ['femur'], noScale: true, crit: true });
@@ -1680,7 +1679,7 @@ const DISCO_THF = (temps = ['RT', '4'], o = {}) => [
 
 /* ---------- Protocols ---------- */
 const PROTOCOLS = [
-  /* ===== HİDROFOBİK ===== */
+  /* ===== HYDROPHOBIC ===== */
   { id: '3disco', name: '3DISCO', family: 'hidrofobik', ref: 'Ertürk et al., 2012, Nat Protoc 7:1983 (doi:10.1038/nprot.2012.119)', rimName: 'DBE (n = 1.562)',
     reagents: 'THF in water (50, 70, 80, 100%), DCM, DBE; all at room temperature in a fume hood',
     pros: 'Simple and fast: 3 h to 3 days depending on the tissue, with very high transparency. Table 1 of the protocol covers brain, brain stem, spinal cord, lung, spleen, lymph nodes and mammary glands.',
@@ -2125,7 +2124,7 @@ const PROTOCOLS = [
       st('dcm', 'DCM (3 × 1 h, shaking, until the sample sinks)', 2.4, 24, ['RT'], { crit: true, reps: 3, typ: 1, noScale: true }),
       st('dbe', 'DBE overnight, then fresh DBE 2 h; store at RT in the dark', 12, null, ['RT'], { crit: true, rim: true, typ: 16, noScale: true })] },
 
-  /* ===== HİDROFİLİK ===== */
+  /* ===== HYDROPHILIC ===== */
   { id: 'cubic', name: 'CUBIC (classic)', family: 'hidrofilik', ref: 'Susaki et al., 2014, Cell 157:726 (doi:10.1016/j.cell.2014.03.042); Tainaka et al., 2014 (CUBIC-perfusion)', rimName: 'CUBIC-2 (n ≈ 1.48–1.49)',
     timeNote: 'Susaki et al., 2014 (whole adult brain): reagent-1 (25 wt% urea, 25 wt% Quadrol, 15 wt% Triton X-100), 10 g per brain at 37 °C with gentle shaking for 3 days, then fresh reagent-1 for 3–4 more days → PBS washes at room temperature → 20% (w/v) sucrose in PBS, degassed → reagent-2 (50 wt% sucrose, 25 wt% urea, 10 wt% triethanolamine, 0.1% Triton X-100) for 3–7 days. A hemisphere in reagent-1 for 3 days is already clear enough for deep two-photon imaging (to 4 mm). After imaging: PBS wash, 20% sucrose, storage in O.C.T. at −80 °C.',
     reagents: 'Amino alcohols, urea, Quadrol, Triton X-100; CUBIC-2: sucrose, urea, triethanolamine', pros: 'Simple immersion in two water-based reagents of low toxicity. Amino alcohols, picked from a screen of 40 chemicals, dissolve phospholipids and keep the medium basic, so EGFP, EYFP, mCherry and mKate2 kept their fluorescence after 7 days in either reagent. Nuclear stains (SYTO 16, PI) can be added during reagent-1 for registration to an atlas. Reagent-1 swells the brain slightly; reagent-2 returns it to its original size. A P3 marmoset hemisphere cleared about as well as a mouse brain.', cons: 'About 2 weeks per brain. Reagent-1 alone leaves lipid-rich white matter hazy (reagent-2 finishes it). Reagent-2 is a dense sucrose solution and is degassed before use. Many later variants exist, so the reagent names need care.',
@@ -2354,7 +2353,7 @@ const PROTOCOLS = [
       st('rtf@2', 'RTF-R2 (60% TEA / 25% formamide)', 2, 3, ['RT'], { soft: true, noScale: true, tt: { brain_slice: [1, 1.5, 1], thin_slice: [0.5, 1.5, 1] } }),
       st('rtf@3', 'RI matching with RTF-R3 (70% TEA / 15% formamide)', 5, 14, ['RT'], { crit: true, rim: true, noScale: true, typ: 8, tt: { brain_slice: [1, 1.5, 1], thin_slice: [0.5, 1.5, 1], mouse_brain: [12, 24, 16], cerebellum: [12, 24, 16] } })] },
 
-  /* ===== HİDROJEL TABANLI ===== */
+  /* ===== HYDROGEL-BASED ===== */
   { id: 'clarity', name: 'CLARITY, PARS/PACT', family: 'hidrojel', ref: 'Chung et al., 2013, Nature 497:332 (doi:10.1038/nature12107); Yang et al., 2014, Cell 158:945 (doi:10.1016/j.cell.2014.07.017); Treweek et al., 2015, Nat Protoc 10:1860 (doi:10.1038/nprot.2015.122)', rimName: 'RIMS (n ≈ 1.46)',
     reagents: 'Acrylamide + VA-044, SDS', pros: 'The hydrogel links proteins and nucleic acids before lipids are removed with SDS, so fluorescent proteins and molecules stay in place. PACT clears passively (no electrophoresis); PARS pumps the reagents through the vasculature and clears peripheral organs in 2–3 days and whole mouse or rat brains in 1–2 weeks.', cons: 'Many steps; passive SDS clearing of a whole brain takes weeks. Acrylamide-based gels lose about 10–30% of protein during clearing (Murray et al., 2015). A4P0 hybrids expand more than A4P4 (Yang et al., 2014).', timeNote: 'Chung et al., 2013: hydrogel monomers infused at 4 °C → polymerization 3 h at 37 °C → electrophoretic clearing (4% SDS, 10–60 V, 37–50 °C) for several days → FocusClear or 80% glycerol 1–2 days. Yang et al., 2014 (PACT): A4P0 + 0.25% VA-044 overnight at 4 °C → degas 1–5 min → 2–3 h at 37 °C → 8% SDS at 37 °C for 2–5 days depending on size → antibodies 3–7 days → RIMS about 1 day (up to 1 week for PARS-cleared brains).',
     fp: { gfp: ['uygun', 'The hydrogel retains proteins and FPs.'], tdt: ['uygun', 'The hydrogel retains proteins and FPs.'] }, ab: ['uygun', 'Immunostaining after clearing (antibodies 3–7 days in PACT); the hydrogel slows antibody diffusion.'],
@@ -3084,6 +3083,14 @@ const SUIT_LABEL = { ideal: 'Ideal', uygun: 'Suitable', sinirli: 'Limited', uygu
 const fpCompat = (P, type) => (P.fp && (P.fp[type] || P.fp.gfp)) || ['uygun', ''];
 
 /* ---------- Method selection flowchart (adapted from Molbay et al., 2021, Figure 5) ---------- */
+function goalOk(p, ctx) {
+  if (p.requiresFP && ctx.goal !== 'fp') return false;
+  if (ctx.goal === 'ab') return p.ab[0] !== 'uygunsuz';
+  if (ctx.goal === 'rna') return !!p.rna && p.rna[0] !== 'uygunsuz';
+  if (ctx.goal === 'nuc') return !(p.nuc && p.nuc[0] === 'uygunsuz');
+  if (ctx.goal === 'fp') return fpCompat(p, ctx.opts.fpType || 'gfp')[0] !== 'uygunsuz';
+  return true;
+}
 function flowchart(ctx) {
   const path = []; let rec = [];
   const human = ctx.tissue.species === 'insan';
@@ -3115,10 +3122,16 @@ function flowchart(ctx) {
       rec = [];
     }
   }
-  return { path, rec };
+  // best-rated first; methods rated unsuitable for this tissue are not recommended
+  const rank = id => SUIT_RANK[suitFor(PROTO[id], ctx.tissue)[0]];
+  const all = rec;
+  rec = all.filter(id => rank(id) < 3).sort((a, b) => rank(a) - rank(b));
+  // nothing on this branch is rated better than limited: also name the methods rated ideal or suitable for the tissue
+  const alt = all.length && !rec.some(id => rank(id) < 2) ? SIM.filter(p => rank(p.id) < 2 && goalOk(p, ctx)).sort((a, b) => rank(a.id) - rank(b.id)).map(p => p.id) : [];
+  return { path, rec, alt, none: all.length > 0 && !rec.length && !alt.length };
 }
 
-/* ---------- Hizalama ---------- */
+/* ---------- Alignment ---------- */
 const NEUTRAL = new Set(['pbs', 'ptx', 'pbst', 'ptwh', 'dh2o', 'pbsazide', 'vwash', 'macsAb', 'macsDeepAb', 'pbstw']);
 const isNeutral = b => NEUTRAL.has(b) || !!(R[b] && R[b].custom && R[b].wash);
 const RNA_STEPS = new Set(['fawash', 'hybbuf', 'ampbuf', 'ssct', 'trishcl', 'hcrprobe', 'hcramp']);
@@ -3208,7 +3221,7 @@ function rankProtocols(steps, ctx) {
     .sort((x, y) => (x.cost - y.cost) || (SUIT_RANK[x.suit] - SUIT_RANK[y.suit]));
 }
 
-/* ---------- Biçimlendirme ---------- */
+/* ---------- Formatting ---------- */
 function fmtH(h) {
   if (h == null) return 'n/a';
   if (h < 1) return Math.round(h * 60) + ' min';
@@ -3221,7 +3234,7 @@ function fmtTotal(h) {
   return `${d} d${rh ? ' ' + rh + ' h' : ''}`;
 }
 
-/* ---------- Panel analizi ---------- */
+/* ---------- Panel analysis ---------- */
 function chConflict(a, b) {
   if (a.ch === b.ch) return 'fatal';
   const pair = [a.ch, b.ch].sort().join('-');
@@ -3322,7 +3335,7 @@ function panelAnalysis(S, ctx) {
   const chs = out.channels;
   for (let i = 0; i < chs.length; i++) for (let j = i + 1; j < chs.length; j++) {
     const a = chs[i], b = chs[j]; if (a.target === b.target && a.fid === b.fid) continue;
-    if (a.fp && b.boost || b.fp && a.boost) continue; // güçlendirme aynı yapıyı gösterir
+    if (a.fp && b.boost || b.fp && a.boost) continue; // a booster labels the same structure
     const cf = chConflict(a, b);
     if (cf === 'fatal') {
       a.clash = b.clash = true;
@@ -3343,7 +3356,7 @@ function panelAnalysis(S, ctx) {
   return out;
 }
 
-/* ---------- Değerlendirme ---------- */
+/* ---------- Evaluation ---------- */
 const MISUSE = {
   edta: ctx => ctx.tissue.ca ? null : 'This tissue is not calcified; decalcification belongs to bone protocols.',
   formic: ctx => ctx.tissue.ca ? 'Formic acid is fast but damages epitopes and morphology; validated bone protocols use EDTA.' : 'This tissue is not calcified; acid decalcification is unnecessary and harmful.',
@@ -3391,7 +3404,7 @@ function evaluate(S, steps, ctx) {
     if (P.requiresFP && ctx.goal !== 'fp') fatal.push(`${P.name} is for boosting an endogenous fluorescent protein with nanobodies; this experiment has no XFP.`);
     if (P.labelAlways && ctx.goal !== 'ab') warn.push(`${P.name} is designed for antibody labeling.`);
   }
-  // seçim akışı
+  // selection flowchart
   const fc = flowchart(ctx);
   if (recognized && fc.rec.length) {
     const names = fc.rec.map(id => PROTO[id].name).join(', ');
@@ -3518,19 +3531,20 @@ function diagnose(S, m) {
   return d;
 }
 
-/* ---------- İpucu ---------- */
+/* ---------- Hint ---------- */
 function hint(steps, ctx) {
   const ranks = rankProtocols(steps, ctx);
   const fc = flowchart(ctx);
   let a = ranks.find(x => x.suit !== 'uygunsuz') || ranks[0];
-  if (!steps.length && fc.rec.length) a = ranks.find(x => fc.rec.includes(x.proto.id) && x.suit !== 'uygunsuz') || a;
+  const start = fc.alt[0] || fc.rec[0];
+  if (!steps.length && start) a = ranks.find(x => x.proto.id === start) || a;
   let next = null;
   for (let j = a.endJ; j < a.stg.length; j++) { if (a.stg[j].status === 'req') { next = a.stg[j]; break; } }
   const ideal = SIM.filter(p => suitOf(p, ctx) === 'ideal').map(p => p.name);
   return { proto: a.proto, suit: a.suit, next, ideal, flow: fc };
 }
 
-/* ---------- Referans adımlar ---------- */
+/* ---------- Reference steps ---------- */
 function referencePanel(tis) {
   const pair = referencePanel0(tis.id);
   return tis.species === 'sican' ? pair.map(p => p[1] !== 'sican' ? p : p[0] === 'cd31' ? ['col4', 'tavsan', p[2]] : [p[0], 'keci', p[2]]) : pair;
@@ -3779,7 +3793,7 @@ const PHYS = {
   dserum: { eta: 1.6 }, gserum: { eta: 1.6 }, thioglycerol: { eta: 30 }, vite: { eta: 4000 }, tea: { eta: 0.36, bp: 89 }, pegmma: { eta: 40 },
   quadrol: { eta: 5000, haz: ['irritant'] }, bdea: { eta: 40, rho: 0.986 }, nmdea: { eta: 100, haz: ['irritant'] }, teoa: { eta: 600, mp: 21.5 },
   theed: { eta: 5000 }, mea: { eta: 21, mp: 10.4 }, methylimid: { eta: 2, haz: ['corrosive', 'toxic'] }, ammonia: { eta: 1.0, bp: 38 },
-  glycerol: { eta: 1000 }, formamide: { eta: 3.3, haz: ['reproductive toxicant'] }, omnipaque: { eta: 20, ri: 1.457, rho: 1.406 },
+  glycerol: { eta: 1000 }, formamide: { eta: 3.3, hood: true, haz: ['reproductive toxicant'] }, omnipaque: { eta: 20, ri: 1.457, rho: 1.406 },
   h2o2: { eta: 1.1, ri: 1.35 }, formic: { eta: 1.6, mp: 8.3, bp: 101 }, macsAb10: { eta: 1.2 },
   // solids
   nacl: { psv: 0.3, solMax: 31 }, kcl: { psv: 0.37, solMax: 28 }, na2hpo4: { psv: 0.3, solMax: 7 }, kh2po4: { psv: 0.4, solMax: 20 },
@@ -4510,7 +4524,7 @@ const GOAL_DESC = {
   none: 'Optical transparency and autofluorescent anatomy only.',
 };
 
-/* ---------- doku şekilleri (1 birim ≈ 0,1 mm × ölçek) ---------- */
+/* ---------- tissue shapes (1 unit ≈ 0.1 mm × scale) ---------- */
 function organoidPath() {
   let d = '';
   for (let i = 0; i <= 64; i++) {
@@ -4558,7 +4572,7 @@ const VIS = {
   whole_body: { scale: 1.15, mm: '≈ 6' },
 };
 
-/* ---------- uygulama durumu ---------- */
+/* ---------- application state ---------- */
 const app = { tissue: null, opts: null, S: null, steps: [], snaps: [], events: [], hist: [], sel: null, exam: false, last: {}, look: null, busy: false, stocks: [], openGroups: new Set() };
 const STOCK_KEY = 'clearing-bench.stocks.v1';
 function loadStocks() { try { const v = JSON.parse(localStorage.getItem(STOCK_KEY) || '[]'); return Array.isArray(v) ? v.filter(x => x && x.id && Array.isArray(x.rows)) : []; } catch (e) { return []; } }
@@ -4567,7 +4581,7 @@ app.stocks = loadStocks();
 const stockById = id => app.stocks.find(x => x.id === id);
 CB.stockLookup = id => stockById(id); // lets a stock use other stocks as components
 
-/* ---------- yardımcılar ---------- */
+/* ---------- helpers ---------- */
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
   document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
@@ -4585,7 +4599,7 @@ function confirmDlg(title, body, ok = 'Continue', cancel = 'Cancel') {
 function riOf(rid, conc) { const r = CB.R[rid]; const v = CB.val(r.ri, (conc ?? 100) / 100); return typeof v === 'number' ? v : null; }
 function stepTimeText(s) { return CB.fmtH(s.t) + (s.reps > 1 ? ` × ${s.reps}` : ''); }
 
-/* ---------- doku seçimi ---------- */
+/* ---------- tissue selection ---------- */
 function shapeSVG(t, size = 76) {
   const sh = SHAPES[t.shape]; const sc = VIS[t.id].scale * 0.52 * (size / 76);
   return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
@@ -4674,7 +4688,7 @@ function startSession(t, opts) {
   window.scrollTo({ top: 0 });
 }
 
-/* ---------- raf ---------- */
+/* ---------- shelf ---------- */
 function reagentCard(r) {
   const ri = riOf(r.id, r.concs ? r.concs[r.concs.length - 1] : null);
   const showRi = r.cat === 'rim' && ri;
@@ -4800,7 +4814,7 @@ function lastFromStep(s) {
     diluent: s.diluent || '', hood: !!s.hood, taped: !!s.taped, light: !!s.light, filtered: !!s.filtered, dark: !!s.dark, perf: !!s.perf, sonic: !!s.sonic, presto: !!s.presto };
 }
 
-/* ---------- şişe ---------- */
+/* ---------- vial ---------- */
 const VIAL_OUT = 'M 92 34 H 228 V 50 C 228 55 254 56 254 68 V 326 C 254 344 242 356 224 356 H 96 C 78 356 66 344 66 326 V 68 C 66 56 92 55 92 50 Z';
 const VIAL_IN = 'M 96 38 H 224 V 50 C 224 58 250 59 250 70 V 326 C 250 341 240 352 224 352 H 96 C 80 352 70 341 70 326 V 70 C 70 59 96 58 96 50 Z';
 const LIQ_TOP = 98;
@@ -4916,7 +4930,7 @@ function paintVial(lk) {
   const bb = $('#bubbles'); bb.setAttribute('opacity', lk.bubbles ? '0.8' : '0'); bb.setAttribute('fill', 'none'); bb.setAttribute('stroke', 'rgba(120,150,170,.8)');
 }
 
-/* ---------- göstergeler ---------- */
+/* ---------- gauges ---------- */
 function gaugeRow(label, v, txt, color) {
   return `<div class="g"><span class="lab">${label}</span><div class="meter"><i style="width:${pct(v)}%;${color ? `background:${color}` : ''}"></i></div><span class="val">${txt}</span></div>`;
 }
@@ -4971,7 +4985,7 @@ function renderReadout() {
   $('#vial-tag').innerHTML = tags.join('');
 }
 
-/* ---------- gözlem ve zaman çizelgesi ---------- */
+/* ---------- observations and timeline ---------- */
 function showObs(i, evs) {
   const list = evs || (i != null ? app.events[i] : null) || [];
   const st = i != null ? app.steps[i] : null;
@@ -5027,7 +5041,7 @@ function renderAll() {
   if (!$('#hintbar').hidden) showHint(true);
 }
 
-/* ---------- adım ayarları ---------- */
+/* ---------- step settings ---------- */
 function opt(v, label, sel) { return `<option value="${esc(v)}" ${sel ? 'selected' : ''}>${esc(label)}</option>`; }
 function abRowHTML(kind, en = {}) {
   if (kind === 'primary') {
@@ -5098,7 +5112,7 @@ function openStep(rid, src = null, edit = null) {
   const defaults = { primary: [{ target: app.tissue.id === 'cerebellum' ? 'calb' : 'neun', host: 'tavsan' }], secondary: [{ anti: 'tavsan', raised: 'esek', fluor: 'af647' }], nucdye: [{ dye: 'topro3' }], nanobody: [{ fp: app.opts.fpType || 'gfp', nb: (app.opts.fpType || 'gfp') === 'tdt' ? 'rba647n' : 'gba647n' }],
     hcrprobe: [{ rna: CB.RNAS.find(x => x.where.includes(app.tissue.id) && x.id !== 'actb') ? CB.RNAS.find(x => x.where.includes(app.tissue.id) && x.id !== 'actb').id : 'actb', init: 'B1' }], hcramp: [{ init: 'B1', fluor: 'af647' }] };
   const checks = [];
-  if (r.hood) checks.push(['hood', 'Worked in a fume hood', 'THF, DCM and DBE vapors must not be inhaled']);
+  if (r.hood) checks.push(['hood', 'Worked in a fume hood', 'Its vapors must not be inhaled']);
   if (r.h2o2) checks.push(['taped', 'Gas let out: tube opened slowly, or a small hole cut into the lid', 'H₂O₂ decomposes into water and oxygen and builds pressure in a closed tube']);
   if (rid === 'h2o2aq' || r.melBleach) checks.push(['light', 'Under light (LED illumination)', 'Light-assisted melanin bleaching (EyeDISCO, X-FaCT)', 'tech']);
   const tisNow = app.tissue;
@@ -5361,7 +5375,7 @@ function imagingNote() {
   return 'The final medium is not an RI-matching solution; transfer the sample into its imaging medium before light-sheet imaging.';
 }
 
-/* ---------- inkübasyon ---------- */
+/* ---------- incubation ---------- */
 function ringSVG(p) {
   const C = 2 * Math.PI * 15;
   return `<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="none" stroke="var(--line-2)" stroke-width="4"/>
@@ -5464,7 +5478,7 @@ function undo() {
   renderAll(); showObs(app.sel, app.sel == null ? [{ sev: 'info', text: 'Returned to the starting state.' }] : null);
 }
 
-/* ---------- ipucu ---------- */
+/* ---------- hint ---------- */
 function ctxNow() { return { tissue: app.tissue, goal: app.opts.goal, opts: app.opts, strict: app.exam }; }
 function showHint(keep) {
   const hb = $('#hintbar');
@@ -5480,13 +5494,15 @@ function showHint(keep) {
     nextTxt = `Next step: <b>${esc(n.name)}</b> (${esc(CB.stepLabel({ rid, conc: cc != null ? +cc : null }))}, ≥ ${CB.fmtH((tt ? tt[0] : n.min) * sc)}, ${n.temps.map(t => CB.TEMPS[t].label).join(' / ')}${how ? ', ' + how : ''})`;
   }
   const rec = h.flow.rec.map(id => CB.PROTO[id].name);
+  const alt = h.flow.alt.map(id => CB.PROTO[id].name);
+  if (h.flow.none && !app.steps.length) { hb.innerHTML = 'No method in this program is suitable for this goal in this tissue. Choose another imaging goal or tissue.'; hb.hidden = false; return; }
   const lead = app.steps.length ? `Closest route: <b>${esc(h.proto.name)}</b> <span class="badge b-${h.suit}">${CB.SUIT_LABEL[h.suit]}</span>. `
-    : rec.length ? `By the selection flowchart (adapted from Molbay et al., 2021): <b>${esc(rec.join(', '))}</b>. Suggested start: <b>${esc(h.proto.name)}</b>. ` : `Ideal methods for this tissue: <b>${esc(h.ideal.join(', ') || 'none')}</b>. `;
+    : rec.length || alt.length ? `${rec.length ? `By the selection flowchart (adapted from Molbay et al., 2021): <b>${esc(rec.join(', '))}</b>. ` : 'The methods of the selection flowchart (Molbay et al., 2021) do not suit this tissue. '}${alt.length ? `Rated ideal or suitable for this tissue: <b>${esc(alt.join(', '))}</b>. ` : ''}Suggested start: <b>${esc(h.proto.name)}</b>. ` : `Ideal methods for this tissue: <b>${esc(h.ideal.join(', ') || 'none')}</b>. `;
   hb.innerHTML = lead + nextTxt;
   hb.hidden = false;
 }
 
-/* ---------- kütüphane ---------- */
+/* ---------- library ---------- */
 // how a stage has to be delivered on this tissue (shown in the library table and the hint bar)
 function stageHow(s, t) {
   return [t.vasc && s.perfWB && 'through the vasculature', s.perfDye && t.perf && 'injected i.v. before perfusion', s.needSonic && 'sonicated', s.presto && 'PRESTO'].filter(Boolean).join(', ');
@@ -5504,13 +5520,13 @@ function flowHTML(ctx) {
   const f = CB.flowchart(ctx);
   return `<div class="flow">${f.path.map((x, i) => `<div class="flow-step"><span class="flow-n">${i + 1}</span><div><div class="flow-q">${esc(x.q)}</div><div class="flow-a">${esc(x.a)}</div></div></div>`).join('')}</div>
     <div><p class="eyebrow" style="margin:6px 0">Recommended methods · ${esc(ctx.tissue.name)}</p>
-    <div class="suitgrid">${f.rec.length ? f.rec.map(id => { const P = CB.PROTO[id]; const s = CB.suitFor(P, ctx.tissue)[0]; return `<button class="chipbtn" data-p="${id}"><span>${esc(P.name)}</span><span class="badge b-${s}">${CB.SUIT_LABEL[s]}</span></button>`; }).join('') : '<p class="note" style="margin:0">Small dyes (lectin, dextran, PI) are used together with one of the methods below; for clearing only, choose a method suited to the tissue.</p>'}</div></div>
+    <div class="suitgrid">${f.rec.length || f.alt.length ? f.rec.concat(f.alt).map(id => { const P = CB.PROTO[id]; const s = CB.suitFor(P, ctx.tissue)[0]; return `<button class="chipbtn" data-p="${id}"><span>${esc(P.name)}</span><span class="badge b-${s}">${CB.SUIT_LABEL[s]}</span></button>`; }).join('') : f.none ? '<p class="note" style="margin:0">No method in this program is suitable for this goal in this tissue. Choose another imaging goal or tissue.</p>' : '<p class="note" style="margin:0">Small dyes (lectin, dextran, PI) are used together with one of the methods below; for clearing only, choose a method suited to the tissue.</p>'}</div>${f.alt.length ? '<p class="note" style="margin:6px 0 0">No method of this flowchart branch is rated better than limited for this tissue, so the methods rated ideal or suitable for it in this program are listed too.</p>' : ''}</div>
     <p class="note" style="margin:0">Adapted from the decision tree of Molbay et al. (2021, <i>A guidebook for DISCO tissue clearing</i>, Figure 5). Added to its branches: the MACS® Clearing Kit and MACS Deep Clearing Kit (Miltenyi Biotec application protocols), the methanol-free iDISCO pretreatment (iDISCO+ bench protocol, Dec 2016), wildDISCO (Mai et al., 2024) and an RNA branch (TRISCO, Li et al., 2026). The goal and fluorescent protein options are set when you go to the bench.</p>`;
 }
 function openLibrary(pid, tab) {
   const d = $('#dlg-lib'); const t = app.tissue; const ctx = ctxNow();
   app.libTab = tab || app.libTab || 'methods';
-  const firstRec = CB.flowchart(ctx).rec.find(id => CB.suitFor(CB.PROTO[id], t)[0] !== 'uygunsuz');
+  const fl = CB.flowchart(ctx); const firstRec = fl.alt[0] || fl.rec[0];
   pid = pid || app.libPid || firstRec || (CB.SIM.find(p => CB.suitFor(p, t)[0] === 'ideal') || CB.SIM[0]).id;
   app.libPid = pid;
   const P = CB.PROTO[pid]; const su = CB.suitFor(P, t);
@@ -5600,7 +5616,7 @@ function resetSteps() {
   renderAll();
 }
 
-/* ---------- protokol metni ---------- */
+/* ---------- protocol text ---------- */
 function protocolText() {
   const t = app.tissue;
   const lines = [`Tissue clearing protocol: ${tisLabel(t)} (${t.sub}); ${t.prefixed ? 'formalin-fixed' : app.opts.perfused ? 'perfused' : 'unperfused'}; goal: ${goalLabel(app.opts)}`];
@@ -5628,7 +5644,7 @@ async function copyProtocol() {
   }
 }
 
-/* ---------- değerlendirme ---------- */
+/* ---------- evaluation ---------- */
 const VERDICT = { basarili: 'Successful', kismi: 'Partial success', basarisiz: 'Failed' };
 function evaluateNow() {
   if (app.busy) return;
@@ -5705,7 +5721,7 @@ function depthProfile(o) {
   return { att: y => Math.exp(-at(tau, y)), blur: y => 1 - Math.exp(-at(sct, y)), ss };
 }
 
-/* ---------- ışık tabakası çizimi ---------- */
+/* ---------- light-sheet drawing ---------- */
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function hash(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const DENS = { nuclei: 34, dense: 46, sparse: 3, cells: 4.5, astro: 4, micro: 3.4, fibers: 0.5, tracts: 0.18, vessels: 0.3, arteries: 0.14, puncta: 40, neurons: 1.6, auto: 30, purkinje: 0.28 };
@@ -5779,7 +5795,7 @@ function drawScope(cv, S, res, goal) {
   g.font = '600 12px IBM Plex Sans, system-ui, sans-serif'; g.fillStyle = '#c7d3da';
   g.fillText('XZ section · surface to opposite surface', P.xz.x, 17); g.fillText('XY · near surface', P.s.x, 17); g.fillText('XY · tissue core', P.c.x, P.c.y - 9);
   for (const k of ['xz', 's', 'c']) { const p = P[k]; g.fillStyle = '#000'; g.fillRect(p.x, p.y, p.w, p.h); }
-  // kanallar
+  // channels
   let chans;
   if (goal === 'none' || !res.panel.channels.length) chans = [{ label: 'Autofluorescence', ch: '488', pattern: 'auto', pen: { e: 1, c: 1 }, health: 1, inTissue: true, auto: true }];
   else chans = res.panel.channels.slice();
@@ -5795,13 +5811,13 @@ function drawScope(cv, S, res, goal) {
     const xzH = P.xz.h; const toY = py => py / xzH * 2;
     const elsXZ = genEls(c.pattern, rng(seed), P.xz.w, xzH);
     drawEls(g, elsXZ, color, P.xz.x, P.xz.y, py => amp * penAt(toY(py)) * prof.att(toY(py)), py => prof.blur(toY(py)));
-    // XY dilimleri
+    // XY slices
     for (const [k, yy] of [['s', 0.12], ['c', 1.0]]) {
       const p = P[k]; const els = genEls(c.pattern, rng(seed ^ (k === 's' ? 0x9e37 : 0x51ab)), p.w, p.h);
       const I = amp * penAt(yy) * prof.att(yy); const B = prof.blur(yy);
       drawEls(g, els, color, p.x, p.y, () => I, () => B);
     }
-    // arka plan
+    // background
     if (!c.auto && !c.fp) {
       const bg = (blockBg + unb * 0.3) * amp;
       g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = clamp(bg * 0.12); g.fillStyle = color;
@@ -5816,7 +5832,7 @@ function drawScope(cv, S, res, goal) {
   };
   if (S.flags.aggregates) { const sc = chans.find(c => !c.fp && !c.dye && !c.auto); if (sc) sprinkle(CB.CH_COLOR[sc.ch], 77, 2600, 1.8, 4, 'Bright dots: unfiltered secondary aggregates'); }
   if (S.tissue.lipofuscin) sprinkle('#e8d27a', 91, 1800, 1, 2.6, 'Lipofuscin autofluorescence (488–561 nm)');
-  // saçılma sisi
+  // scattering haze
   g.save(); g.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 40; i++) {
     const y0 = i / 40 * 2, b = prof.blur(y0), a = prof.att(y0);
@@ -5824,7 +5840,7 @@ function drawScope(cv, S, res, goal) {
     g.fillRect(P.xz.x, P.xz.y + i / 40 * P.xz.h, P.xz.w, P.xz.h / 40 + 1);
   }
   g.restore();
-  // ölçek ve etiketler
+  // scale bar and labels
   const Lmm = 2 * S.tissue.L * S.size; const pxPerMm = P.xz.h / Lmm;
   const opts = [0.1, 0.2, 0.5, 1, 2, 5]; let bar = opts[0]; for (const v of opts) if (v * pxPerMm <= P.xz.w * 0.3) bar = v;
   g.strokeStyle = '#e6edf1'; g.lineWidth = 3; g.beginPath(); g.moveTo(P.xz.x + P.xz.w - 16 - bar * pxPerMm, P.xz.y + P.xz.h - 14); g.lineTo(P.xz.x + P.xz.w - 16, P.xz.y + P.xz.h - 14); g.stroke();
@@ -5836,7 +5852,7 @@ function drawScope(cv, S, res, goal) {
   const lg = $('#scope-legend'); if (lg) lg.innerHTML = leg.join('') + `<span style="color:#8fa1ad">Thickness ${num(Lmm, 1)} mm · scale and signal are simulated</span>`;
 }
 
-/* ---------- olaylar ---------- */
+/* ---------- events ---------- */
 function bind() {
   $('#search').addEventListener('input', renderShelf);
   const vb = $('#vialbox');

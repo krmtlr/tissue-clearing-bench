@@ -27,6 +27,7 @@ The tests in `tests/` need Node.js and are run with `node tests/<file>.js`:
 - `alignment.js`: checks that every reference protocol is identified as its own method
 - `literature_benchmarks.js`: 30 checks against published values and physical data
 - `recipes.js`: checks that every recipe is recognized when made from its components
+- `safety_and_flowchart.js`: fume-hood and boiling rules, and agreement between the flowchart and the suitability ratings
 - `species.js`: rat samples, albino eyes, scaling of step times and host-species errors
 
 `docs/Table_S1_methods.xlsx` lists the methods in the program with their sources.
